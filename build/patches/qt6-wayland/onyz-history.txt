@@ -1,2 +1,3 @@
 Onyz OS patch history entry 2 for qt6-wayland.
 Onyz OS patch history entry 3 for qt6-wayland.
+Onyz OS patch history entry 4 for qt6-wayland.
