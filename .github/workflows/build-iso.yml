@@ -36,7 +36,9 @@ jobs:
           ONYZ_REBUILDS: ${{ github.workspace }}/.rebuilds
           ONYZ_WORK: ${{ github.workspace }}/.work
           ONYZ_BUILD_MEMORY: "10g"
-        run: ./build-iso.sh 2>&1 | tee build.log
+        run: |
+          set -o pipefail
+          ./build-iso.sh 2>&1 | tee build.log
       - name: Publish GitHub release
         if: success()
         env:

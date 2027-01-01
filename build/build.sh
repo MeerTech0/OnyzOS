@@ -2739,7 +2739,16 @@ ks_apt() { APT_CONFIG=$KS_APT/apt.conf "$@"; }
 # changes reach computers with the next publish that can reach it. An ISO
 # needs the server for Kicksecure's other packages anyway, so it stops.
 ks_online=1
-if ! ks_apt apt-get update -qq || ! ks_apt apt-cache policy security-misc-shared | grep -q 'Candidate: [0-9]'; then
+ks_ok=0
+for ks_try in 1 2 3 4; do
+    if ks_apt apt-get update -qq && ks_apt apt-cache policy security-misc-shared | grep -q 'Candidate: [0-9]'; then
+        ks_ok=1
+        break
+    fi
+    echo "deb.kicksecure.com not reachable (attempt $ks_try of 4), retrying..." >&2
+    sleep $((ks_try * 20))
+done
+if [ "$ks_ok" != 1 ]; then
     if [ "$PACKAGES_ONLY" = 1 ]; then
         echo "WARNING: deb.kicksecure.com cannot be reached; the published Kicksecure repacks stay as they are" >&2
         ks_online=0
@@ -2762,7 +2771,11 @@ ks_repacks() {
         version=$(ks_apt apt-cache policy "$name" | sed -n 's/^  Candidate: //p')
         [ -n "$version" ] && [ "$version" != "(none)" ] || { echo "ERROR: Kicksecure no longer publishes $name; drop its repack" >&2; exit 1; }
         rm -rf "$REPACK" && mkdir -p "$REPACK"
-        (cd "$REPACK" && ks_apt apt-get download -qq "$name=$version")
+        for ks_try in 1 2 3; do
+            (cd "$REPACK" && ks_apt apt-get download -qq "$name=$version") && break
+            [ "$ks_try" = 3 ] && { echo "ERROR: could not download $name=$version from deb.kicksecure.com" >&2; exit 1; }
+            sleep $((ks_try * 15))
+        done
         dpkg-deb -R "$REPACK/${name}_"*.deb "$REPACK/pkg"
         control=$REPACK/pkg/DEBIAN/control
         # The edit below works on a Depends written on one line.
