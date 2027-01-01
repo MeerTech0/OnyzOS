@@ -1,0 +1,42 @@
+From e18570e9cee374d3bdd5784eb2ed608d92567d05 Mon Sep 17 00:00:00 2001
+From: Marco Giunta <marco_giunta@outlook.it>
+Date: Thu, 19 Nov 2026 17:30:13 +0100
+Subject: [PATCH] ASoC: aw88399: fix sign bit check in aw88399_dev_get_vcalk()
+
+AW88399_EF_ISN_GESLP_SIGN_MASK and AW88399_EF_VSN_GESLP_SIGN_MASK are
+defined with the usual Awinic inverted-mask convention, i.e. they both
+equal ~BIT(9); therefore, their negations have to be used to test the
+sign bit.
+
+aw88399_dev_get_icalk() does this correctly:
+	if (icalk_val & (~AW88399_EF_ISN_GESLP_SIGN_MASK))
+
+while aw88399_dev_get_vcalk() does not:
+	if (vcalk_val & AW88399_EF_VSN_GESLP_SIGN_MASK)
+
+Add the missing negation to fix this. This ensures that the aw88399 driver
+behaves like the vendor Android driver it was ported from (aw883xx), and
+that it's consistent with the other upstream Awinic drivers that have
+analogous functions, i.e. aw88166, aw88261, and aw88395.
+
+Fixes: 8ade6cc7e261 ("ASoC: codecs: Add aw88399 amplifier driver")
+Signed-off-by: Marco Giunta <marco_giunta@outlook.it>
+Link: https://patch.msgid.link/SN6PR19MB23035CADF2988E49E618ADE4FC792@SN6PR19MB2303.namprd19.prod.outlook.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+---
+ sound/soc/codecs/aw88399-lib.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sound/soc/codecs/aw88399-lib.c b/sound/soc/codecs/aw88399-lib.c
+index f2e2c88f5ec0a7..39a752171aa1ca 100644
+--- a/sound/soc/codecs/aw88399-lib.c
++++ b/sound/soc/codecs/aw88399-lib.c
+@@ -296,7 +296,7 @@ static int aw88399_dev_get_vcalk(struct aw88399 *aw88399, int16_t *vcalk)
+ 	else
+ 		vcalk_val = vcalkh_val | vcalkl_val;
+ 
+-	if (vcalk_val & AW88399_EF_VSN_GESLP_SIGN_MASK)
++	if (vcalk_val & (~AW88399_EF_VSN_GESLP_SIGN_MASK))
+ 		vcalk_val = vcalk_val | AW88399_EF_VSN_GESLP_SIGN_NEG;
+ 	*vcalk = (int16_t)vcalk_val;
+ 

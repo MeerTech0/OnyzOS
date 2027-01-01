@@ -1,0 +1,2 @@
+usr/lib/systemd/user/onyz-game-launchers.path usr/lib/systemd/user/graphical-session.target.wants/onyz-game-launchers.path
+usr/lib/systemd/user/onyz-game-launchers.service usr/lib/systemd/user/graphical-session.target.wants/onyz-game-launchers.service

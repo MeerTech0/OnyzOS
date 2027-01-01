@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.onyz.Mail.Data
+Exec=/usr/bin/onyz-mail --data

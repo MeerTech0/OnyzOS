@@ -1,0 +1,14 @@
+Package: rclone
+Version: @VERSION@
+Section: net
+Priority: optional
+Architecture: amd64
+Maintainer: Onyz OS Developers <meertech0@users.noreply.github.com>
+Installed-Size: @SIZE@
+Depends: ca-certificates
+Recommends: fuse3
+Homepage: https://rclone.org
+Description: rsync for cloud storage
+ The program rclone's makers publish, unchanged. Files connects OneDrive,
+ Google Drive and Dropbox with it. Debian 13 has a release from 2022, whose
+ sign-in page cannot be changed.

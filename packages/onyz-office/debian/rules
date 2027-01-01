@@ -1,0 +1,42 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	dh_auto_configure -- -Wno-dev -DCMAKE_BUILD_TYPE=Release
+
+# Everything goes in onyz-office, the shared part, except each app's
+# launcher, Store listing and its own LibreOffice settings: those are the
+# app's own package, so Write, Tables and Slides can be removed one at a
+# time.
+L = usr/share/onyz/launchers
+R = usr/lib/libreoffice/share/registry
+M = usr/share/metainfo
+override_dh_auto_install:
+	dh_auto_install --destdir=debian/onyz-office
+	mkdir -p debian/onyz-write/$(L) debian/onyz-tables/$(L) debian/onyz-slides/$(L)
+	mkdir -p debian/onyz-write/$(R) debian/onyz-tables/$(R) debian/onyz-slides/$(R)
+	mv debian/onyz-office/$(R)/onyz-write.xcd debian/onyz-write/$(R)/
+	mv debian/onyz-office/$(R)/onyz-tables.xcd debian/onyz-tables/$(R)/
+	mv debian/onyz-office/$(R)/onyz-slides.xcd debian/onyz-slides/$(R)/
+	mv debian/onyz-office/$(L)/libreoffice-writer.desktop debian/onyz-write/$(L)/
+	mv debian/onyz-office/$(L)/libreoffice-calc.desktop debian/onyz-tables/$(L)/
+	mv debian/onyz-office/$(L)/libreoffice-impress.desktop debian/onyz-slides/$(L)/
+	rmdir debian/onyz-office/$(L)
+	mkdir -p debian/onyz-write/$(M) debian/onyz-tables/$(M) debian/onyz-slides/$(M)
+	mv debian/onyz-office/$(M)/org.onyz.write.metainfo.xml debian/onyz-write/$(M)/
+	mv debian/onyz-office/$(M)/org.onyz.tables.metainfo.xml debian/onyz-tables/$(M)/
+	mv debian/onyz-office/$(M)/org.onyz.slides.metainfo.xml debian/onyz-slides/$(M)/
+	rmdir debian/onyz-office/$(M)
+
+# Started by postinst once dpkg has finished, never during the install.
+override_dh_installsystemd:
+	dh_installsystemd --name=onyz-office-split --no-start
+	dh_installsystemd --name=onyz-office-slides --no-start
+	dh_installsystemd --name=onyz-office-language@ --no-start --no-enable
+	dh_installsystemd -ponyz-office --name=onyz-office-language onyz-office-language.timer onyz-office-language.path onyz-office-language.socket
+
+# The languages' user units go by a name of their own.
+override_dh_installsystemduser:
+	dh_installsystemduser --name=onyz-office-language

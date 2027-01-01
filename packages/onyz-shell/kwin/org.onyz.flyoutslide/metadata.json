@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "meertech0@users.noreply.github.com",
+                "Name": "Onyz OS"
+            }
+        ],
+        "Category": "Appearance",
+        "Description": "The clock's calendar and notifications slide in from the screen edge as one panel, as on Windows",
+        "EnabledByDefault": true,
+        "Id": "org.onyz.flyoutslide",
+        "License": "GPL-3.0-or-later",
+        "Name": "Clock flyout slide",
+        "Version": "0.1.0",
+        "Website": "https://onyz.io"
+    },
+    "X-KDE-Ordering": 40,
+    "X-Plasma-API": "javascript"
+}

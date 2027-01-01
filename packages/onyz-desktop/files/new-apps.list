@@ -1,0 +1,7 @@
+# Apps that joined Onyz OS after people had already installed it, one package
+# a line, then the package it takes over from if there is one. Add a new one here as well as to
+# Recommends in debian/control.
+onyz-camera
+onyz-pictures gwenview
+onyz-pdf okular
+onyz-disks partitionmanager

@@ -1,0 +1,31 @@
+Tells the client of the key to the phone's history, which presage has only
+until the program ends.
+
+--- a/flare-manager/src/client.rs
++++ b/flare-manager/src/client.rs
+@@ -38,6 +38,11 @@
+ pub trait SignalClient<S: Store> {
+     fn request_setup_decision(&self) -> impl Future<Output = SetupDecision>;
+     fn request_qrcode_scan(&self, url: Url) -> impl Future<Output = ()>;
++    /// Just linked. The key opens the chats that the phone hands over, if it does.
++    fn history_offered(&self, _key: Option<[u8; 32]>) -> impl Future<Output = ()> {
++        std::future::ready(())
++    }
++
+     fn request_confirmation_code(&self) -> impl Future<Output = String>;
+     fn setup_complete(&self, handle: ManagerHandle<S>) -> impl Future<Output = ()>;
+ 
+--- a/flare-manager/src/manager.rs
++++ b/flare-manager/src/manager.rs
+@@ -82,6 +82,11 @@
+                         ),
+                     )
+                     .await;
++                    if let Ok(manager) = &manager {
++                        self.client
++                            .history_offered(manager.registration_data().ephemeral_backup_key())
++                            .await;
++                    }
+                     manager
+                 }
+                 SetupDecision::Register(RegisterSetup {

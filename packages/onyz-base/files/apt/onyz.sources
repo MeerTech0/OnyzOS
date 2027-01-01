@@ -1,0 +1,10 @@
+# Onyz OS's own packages and the Debian packages it rebuilds with its
+# changes. Built and signed by CI from the onyz repository. Testers
+# switch Suites to beta.
+Types: deb
+Enabled: no
+URIs: https://deb.onyz.io
+Suites: stable
+Components: main
+Architectures: amd64
+Signed-By: /usr/share/keyrings/onyz-updates-keyring.asc

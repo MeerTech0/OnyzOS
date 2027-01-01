@@ -1,0 +1,13 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@ --buildsystem=cmake --sourcedirectory=plugin
+
+# dh_fixperms would otherwise leave the helpers non-executable, because the
+# build normalises every source file to 0644.
+execute_after_dh_fixperms:
+	chmod 0755 debian/onyz-installer/usr/bin/install-onyz
+	chmod 0755 debian/onyz-installer/usr/libexec/onyz-installer/*
+	chmod 0755 debian/onyz-installer/usr/share/onyz-installer/modules/onyzrecovery/main.py
+	chmod 0755 debian/onyz-installer/usr/share/onyz-installer/modules/onyzlicence/main.py
+	chmod 0755 debian/onyz-installer/usr/share/onyz-installer/modules/onyzsetup/main.py

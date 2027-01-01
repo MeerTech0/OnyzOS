@@ -1,0 +1,11 @@
+[Unit]
+Description=Reconnect mapped network drives
+Documentation=file:/usr/libexec/onyz/network-drive
+# Started by NetworkManager each time a connection comes up (see
+# network-drives-dispatcher), so start-up never waits for a NAS.
+ConditionDirectoryNotEmpty=/var/lib/onyz/network-drives
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/onyz/network-drive reconnect
+TimeoutStartSec=3min

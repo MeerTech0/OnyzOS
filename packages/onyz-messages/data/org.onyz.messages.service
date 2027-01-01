@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.onyz.messages
+Exec=/usr/bin/onyz-messages --service

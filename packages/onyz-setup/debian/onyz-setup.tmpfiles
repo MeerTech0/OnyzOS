@@ -1,0 +1,4 @@
+d /run/onyz-setup 0700 onyz-setup onyz-setup -
+d /var/lib/onyz 0755 root root -
+# The wallet key of the account that signs in automatically (onyz-wallet-keys).
+d /var/lib/onyz/wallet 0700 root root -

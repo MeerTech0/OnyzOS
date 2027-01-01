@@ -1,0 +1,4 @@
+onyz-speakertune.so usr/lib/ladspa
+data/surface-laptop-3.conf usr/share/onyz/speaker-tuning
+data/speaker-tuning usr/libexec/onyz
+data/onyz-speaker-tuning.service usr/lib/systemd/user

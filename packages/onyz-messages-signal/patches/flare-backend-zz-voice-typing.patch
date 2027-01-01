@@ -1,0 +1,49 @@
+--- a/flare-manager/src/client.rs
++++ b/flare-manager/src/client.rs
+@@ -30,6 +30,8 @@
+     Read(Vec<(AccountId, i64)>),
+     /// Whether the person lets others see what they have read.
+     ReadReceipts(bool),
++    /// Whether the person lets others see that they are writing.
++    Typing(bool),
+     Contacts,
+ }
+ 
+--- a/flare-manager/src/manager.rs
++++ b/flare-manager/src/manager.rs
+@@ -147,6 +147,9 @@
+                 if let Some(on) = configuration.read_receipts {
+                     self.client.synced(crate::Synced::ReadReceipts(on)).await;
+                 }
++                if let Some(on) = configuration.typing_indicators {
++                    self.client.synced(crate::Synced::Typing(on)).await;
++                }
+                 return;
+             }
+         }
+@@ -803,6 +806,12 @@
+     ) -> Result<ftypes::AttachmentPointer> {
+         // TODO: Make content type and size non-optional?
+         log::trace!("Uploading an attachment");
++        let voice = attachment.properties.file_name.is_none()
++            && attachment
++                .properties
++                .content_type
++                .as_ref()
++                .is_some_and(|t| t.starts_with("audio/"));
+         let result = self
+             .0
+             .write()
+@@ -818,10 +827,10 @@
+                         .size
+                         .expect("Attachment pointer to have a size")
+                         as usize,
++                    // A recording has no name, and a sound somebody picked has one.
++                    voice_note: Some(voice),
+                     file_name: attachment.properties.file_name,
+                     preview: attachment.properties.thumbnail,
+-                    // TODO
+-                    voice_note: None,
+                     borderless: None,
+                     width: attachment.properties.width,
+                     height: attachment.properties.height,

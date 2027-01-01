@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Source: https://github.com/MeerTech0/Onyz-OS
+
+Files: *
+Copyright: Onyz OS Developers
+License: AGPL-3
+ This package is free software; you can redistribute it and/or modify it
+ under the terms of the GNU Affero General Public License as published by
+ the Free Software Foundation, version 3 only.
+ .
+ The full text is in /usr/share/doc/onyz-messages-signal/LICENSE, and what
+ it is built on in NOTICE.md beside it.

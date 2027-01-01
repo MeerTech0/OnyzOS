@@ -1,0 +1,299 @@
+diff --git a/flare-manager/src/client.rs b/flare-manager/src/client.rs
+index 281e175..5d056f2 100755
+--- a/flare-manager/src/client.rs
++++ b/flare-manager/src/client.rs
+@@ -1,4 +1,4 @@
+-use ftypes::{Error, ReceivedMessage, SignalServers, Store};
++use ftypes::{AccountId, Error, ReceivedMessage, SignalServers, Store};
+ use phonenumber::PhoneNumber;
+ use url::Url;
+ 
+@@ -23,6 +23,16 @@ pub struct LinkSetup {
+     pub device_name: String,
+ }
+ 
++/// What another device of the same account says about itself.
++#[derive(Clone, Debug)]
++pub enum Synced {
++    /// Messages read there, by sender and time sent in milliseconds.
++    Read(Vec<(AccountId, i64)>),
++    /// Whether the person lets others see what they have read.
++    ReadReceipts(bool),
++    Contacts,
++}
++
+ pub trait SignalClient<S: Store> {
+     fn request_setup_decision(&self) -> impl Future<Output = SetupDecision>;
+     fn request_qrcode_scan(&self, url: Url) -> impl Future<Output = ()>;
+@@ -38,5 +48,9 @@ pub trait SignalClient<S: Store> {
+         std::future::ready(())
+     }
+ 
++    fn synced(&self, _synced: Synced) -> impl Future<Output = ()> {
++        std::future::ready(())
++    }
++
+     fn on_message(&self, message: ReceivedMessage) -> impl Future<Output = ()>;
+ }
+diff --git a/flare-manager/src/functions.rs b/flare-manager/src/functions.rs
+index 6098393..6fd4076 100755
+--- a/flare-manager/src/functions.rs
++++ b/flare-manager/src/functions.rs
+@@ -7,6 +7,15 @@ use url::Url;
+ 
+ pub(crate) enum Function {
+     SendMessage(ThreadId, Message<ReceivedMessageContent>),
++    /// As above, but says how it went, instead of telling the client of an error.
++    SendAnswered(
++        ThreadId,
++        Box<Message<ReceivedMessageContent>>,
++        futures::channel::oneshot::Sender<Result<()>>,
++    ),
++    SyncRead(Vec<(AccountId, i64)>),
++    RequestConfiguration,
++    UnlinkSelf(futures::channel::oneshot::Sender<Result<()>>),
+     SendSessionReset(AccountId, DateTime<Utc>),
+     ContactAvatar(
+         ContactId,
+diff --git a/flare-manager/src/handle.rs b/flare-manager/src/handle.rs
+index e6f526f..83ace2d 100755
+--- a/flare-manager/src/handle.rs
++++ b/flare-manager/src/handle.rs
+@@ -90,6 +90,47 @@ impl<S: Store> ManagerHandle<S> {
+         u32::from(self.own_device_id()) == 1
+     }
+ 
++    /// Sends with a time of the caller's choosing, which is the message's
++    /// identity, and returns once Signal has taken it or refused it.
++    pub async fn send_answered(
++        &self,
++        thread: ThreadId,
++        content: ReceivedMessageContent,
++        timestamp: DateTime<Utc>,
++    ) -> Result<()> {
++        let message = Message {
++            id: ftypes::MessageId {
++                sender: self.own_account_id(),
++                timestamp,
++                sub_id: ftypes::MessageSubId::Primary,
++            },
++            thread,
++            metadata: ftypes::MessageMetadata {
++                needs_receipt: false,
++                unidentified_sender: false,
++                was_plaintext: false,
++                server_guid: None,
++                sender_device_id: self.own_device_id(),
++            },
++            content,
++        };
++        send_and_receive!(self, Function::SendAnswered(thread, Box::new(message)))
++    }
++
++    /// Tells the account's other devices what was read on this one.
++    pub fn sync_read(&self, read: Vec<(AccountId, i64)>) -> impl Future<Output = ()> {
++        self.send(Function::SyncRead(read))
++    }
++
++    pub fn request_configuration(&self) -> impl Future<Output = ()> {
++        self.send(Function::RequestConfiguration)
++    }
++
++    /// Takes this linked device off the account.
++    pub async fn unlink_self(&self) -> Result<()> {
++        send_and_receive!(self, Function::UnlinkSelf())
++    }
++
+     pub async fn send_message(
+         &self,
+         thread: ThreadId,
+diff --git a/flare-manager/src/lib.rs b/flare-manager/src/lib.rs
+index 48cf317..09825b9 100755
+--- a/flare-manager/src/lib.rs
++++ b/flare-manager/src/lib.rs
+@@ -4,7 +4,7 @@ mod functions;
+ mod handle;
+ mod manager;
+ 
+-pub use client::{LinkSetup, RegisterSetup, SetupDecision, SignalClient};
++pub use client::{LinkSetup, RegisterSetup, SetupDecision, SignalClient, Synced};
+ pub(crate) use functions::Function;
+ pub use handle::ManagerHandle;
+ pub use manager::Manager;
+diff --git a/flare-manager/src/manager.rs b/flare-manager/src/manager.rs
+index 4ca3cc8..129e78f 100755
+--- a/flare-manager/src/manager.rs
++++ b/flare-manager/src/manager.rs
+@@ -12,16 +12,20 @@ use ftypes::{
+     },
+ };
+ use futures::{FutureExt, StreamExt, select};
+-use libsignal_service::prelude::Content;
++use libsignal_service::{
++    content::{SyncMessage, sync_message},
++    prelude::Content,
++    protocol::ServiceId,
++};
+ use presage::{manager::Registered, store::ContentsStore};
+ use tokio::sync::RwLock;
+ 
+ use crate::{Function, LinkSetup, ManagerHandle, RegisterSetup, SetupDecision, SignalClient};
+ 
+-// Reconnects back off from 15 s to 15 min, so a phone without a network, or a server that
+-// refuses us, sees a handful of attempts an hour instead of four a minute.
+-const ERROR_TIMEOUT: u64 = 15;
+-const ERROR_TIMEOUT_MAX: u64 = 15 * 60;
++// Reconnects back off from 3 s to a minute: what is written while the connection is away
++// waits for the next attempt.
++const ERROR_TIMEOUT: u64 = 3;
++const ERROR_TIMEOUT_MAX: u64 = 60;
+ 
+ pub struct Manager<S: Store, C: SignalClient<S>> {
+     store: S,
+@@ -119,6 +123,34 @@ impl<S: Clone + Store + 'static, C: SignalClient<S> + 'static> Manager<S, C> {
+             }
+         }
+ 
++        if let libsignal_service::content::ContentBody::SynchronizeMessage(sync) = &content.body {
++            use libsignal_service::content::sync_message::Content as SyncContent;
++            let read: Vec<_> = sync
++                .read
++                .iter()
++                .filter_map(|r| {
++                    let sender = match &r.sender_aci_binary {
++                        Some(bytes) => {
++                            let bytes: [u8; 16] = bytes[..].try_into().ok()?;
++                            libsignal_service::protocol::Aci::from_uuid_bytes(bytes).into()
++                        }
++                        None => ServiceId::parse_from_service_id_string(r.sender_aci.as_ref()?)?,
++                    };
++                    Some((ftypes::AccountId(sender), r.timestamp? as i64))
++                })
++                .collect();
++            if !read.is_empty() {
++                self.client.synced(crate::Synced::Read(read)).await;
++                return;
++            }
++            if let Some(SyncContent::Configuration(configuration)) = &sync.content {
++                if let Some(on) = configuration.read_receipts {
++                    self.client.synced(crate::Synced::ReadReceipts(on)).await;
++                }
++                return;
++            }
++        }
++
+         let messages =
+             ftypes::convert::from_presage::message(content.clone(), self.store.clone()).await;
+         match messages {
+@@ -368,6 +400,20 @@ impl<S: Clone + Store + 'static, C: SignalClient<S> + 'static> Manager<S, C> {
+         Ok(())
+     }
+ 
++    async fn send_sync(
++        &self,
++        manager: Arc<RwLock<presage::Manager<S::PresageStore, Registered>>>,
++        message: SyncMessage,
++    ) -> Result<()> {
++        let mut manager = manager.write().await;
++        let own = manager.registration_data().service_ids.aci();
++        manager
++            .send_message(own, message, Utc::now().timestamp_millis() as u64)
++            .await
++            .map(|_| ())
++            .map_err(|e| Error::from(e).with_message("failed to tell the other devices"))
++    }
++
+     async fn handle_function_fallible(
+         &self,
+         manager: Arc<RwLock<presage::Manager<S::PresageStore, Registered>>>,
+@@ -377,6 +423,46 @@ impl<S: Clone + Store + 'static, C: SignalClient<S> + 'static> Manager<S, C> {
+             Function::SendMessage(thread_id, message) => {
+                 self.send_message(manager, thread_id, message).await
+             }
++            Function::SendAnswered(thread_id, message, sender) => {
++                let result = self.send_message(manager, thread_id, *message).await;
++                let _ = sender.send(result);
++                Ok(())
++            }
++            Function::SyncRead(read) => {
++                let read = read
++                    .into_iter()
++                    .map(|(sender, at)| sync_message::Read {
++                        sender_aci: Some(sender.0.service_id_string()),
++                        sender_aci_binary: Some(sender.0.raw_uuid().as_bytes().to_vec().into()),
++                        timestamp: Some(at as u64),
++                    })
++                    .collect();
++                self.send_sync(manager, SyncMessage { read, ..Default::default() })
++                    .await
++            }
++            Function::RequestConfiguration => {
++                let request = sync_message::Request {
++                    r#type: Some(sync_message::request::Type::Configuration.into()),
++                };
++                self.send_sync(
++                    manager,
++                    SyncMessage {
++                        content: Some(sync_message::Content::Request(request)),
++                        ..Default::default()
++                    },
++                )
++                .await
++            }
++            Function::UnlinkSelf(sender) => {
++                let result = manager
++                    .read()
++                    .await
++                    .unlink_self()
++                    .await
++                    .map_err(|e| Error::from(e).with_message("failed to unlink this device"));
++                let _ = sender.send(result);
++                Ok(())
++            }
+             Function::ContactAvatar(contact_id, contact_secrets, sender) => {
+                 log::trace!("Got contact avatar request");
+                 let result = if let Some(profile_key) = contact_secrets.profile_key {
+@@ -587,7 +673,7 @@ impl<S: Clone + Store + 'static, C: SignalClient<S> + 'static> Manager<S, C> {
+                                     break;
+                                 }
+                                 presage::model::messages::Received::Contacts => {
+-                                    // TODO: Handle?
++                                    self.client.synced(crate::Synced::Contacts).await;
+                                 }
+                                 presage::model::messages::Received::DecryptionError(recipient) => {
+                                     log::warn!(
+@@ -651,10 +737,12 @@ impl<S: Clone + Store + 'static, C: SignalClient<S> + 'static> Manager<S, C> {
+                             msg = next_msg => {
+                                 log::trace!("Manager received content from presage");
+                                 if let Some(content) = msg {
+-                                    // TODO: Maybe also handle others?
++                                    // Whatever it was, there is a next one to wait for.
++                                    next_msg = messages.next().fuse();
+                                     if let presage::model::messages::Received::Content(content) = content {
+                                         self.handle_content(manager.clone(), *content).await;
+-                                        next_msg = messages.next().fuse();
++                                    } else if let presage::model::messages::Received::Contacts = content {
++                                        self.client.synced(crate::Synced::Contacts).await;
+                                     } else if let presage::model::messages::Received::DecryptionError(recipient) = content {
+                                         log::warn!("Content was a decryption error; immediately sending session reset");
+                                         let man = manager.clone();
+diff --git a/flare-types/src/convert/from_presage.rs b/flare-types/src/convert/from_presage.rs
+index cc2780a..9e57772 100755
+--- a/flare-types/src/convert/from_presage.rs
++++ b/flare-types/src/convert/from_presage.rs
+@@ -650,6 +650,15 @@ fn body_ranges(
+     let Some(text) = text else {
+         return Ok(vec![]);
+     };
++    // The sender chose these numbers: a range outside the text would end the program, and
++    // again each time the stored message is read.
++    let units = text.encode_utf16().count() as u64;
++    let ranges: Vec<_> = ranges
++        .iter()
++        .filter(|r| u64::from(r.start()) + u64::from(r.length()) <= units)
++        .filter(|r| r.associated_value.is_some())
++        .cloned()
++        .collect();
+     if ranges.is_empty() {
+         return Ok(vec![]);
+     }

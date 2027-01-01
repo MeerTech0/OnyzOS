@@ -1,0 +1,14 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	dh_auto_configure -- -Wno-dev -DCMAKE_BUILD_TYPE=Release
+
+# Windows checkouts lose the executable bit; these must run.
+execute_after_dh_fixperms:
+	chmod 0755 debian/onyz-recovery/etc/kernel/postrm.d/zz-onyz-restore-points
+	chmod 0755 debian/onyz-recovery/usr/lib/onyz/grub.d/15_onyz_recovery
+	chmod 0755 debian/onyz-recovery/usr/lib/systemd/user-generators/onyz-safe-mode
+	chmod 0755 debian/onyz-recovery/usr/lib/dracut/modules.d/91onyz-restore/*.sh

@@ -1,0 +1,22 @@
+Source: onyz-messages-telegram
+Section: net
+Priority: optional
+Maintainer: Onyz OS Developers <meertech0@users.noreply.github.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ gperf,
+ libssl-dev,
+ qt6-base-dev,
+ zlib1g-dev,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: onyz-messages-telegram
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}, onyz-messages (>= 0.1.2)
+Description: Telegram chats in Onyz OS Messages
+ What Messages needs to show Telegram chats beside a phone's texts. Messages
+ installs it when somebody connects an account, and it does nothing by
+ itself. It is an unofficial app that uses the Telegram API, through
+ Telegram's own library, TDLib.

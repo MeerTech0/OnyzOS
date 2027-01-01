@@ -1,0 +1,19 @@
+onyz-session (0.1.2) trixie; urgency=medium
+
+  * On the bus before the name is taken, so the call that starts it is
+    answered.
+
+ -- Onyz OS Developers <meertech0@users.noreply.github.com>  Thu, 31 Dec 2026 21:00:00 +0000
+
+onyz-session (0.1.1) trixie; urgency=medium
+
+  * Starts once the desktop has been drawn.
+
+ -- Onyz OS Developers <meertech0@users.noreply.github.com>  Mon, 28 Dec 2026 17:22:00 +0000
+
+onyz-session (0.1.0) trixie; urgency=medium
+
+  * Clipboard history and the widgets along the screen edges run in one
+    process, so they use less memory together.
+
+ -- Onyz OS Developers <meertech0@users.noreply.github.com>  Thu, 03 Dec 2026 17:00:00 +0000

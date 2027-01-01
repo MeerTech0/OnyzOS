@@ -1,0 +1,23 @@
+# The file types Windows apps open by default when "Open Windows files in
+# Windows apps" is on (brief 5.7). onyz-winmode copies the lines for apps
+# that are installed into the person's own mimeapps.list.
+[Default Applications]
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=onyz-winmode-word.desktop
+application/msword=onyz-winmode-word.desktop
+application/vnd.ms-word.document.macroEnabled.12=onyz-winmode-word.desktop
+application/vnd.openxmlformats-officedocument.wordprocessingml.template=onyz-winmode-word.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=onyz-winmode-excel.desktop
+application/vnd.ms-excel=onyz-winmode-excel.desktop
+application/vnd.ms-excel.sheet.macroEnabled.12=onyz-winmode-excel.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.template=onyz-winmode-excel.desktop
+application/vnd.openxmlformats-officedocument.presentationml.presentation=onyz-winmode-powerpoint.desktop
+application/vnd.ms-powerpoint=onyz-winmode-powerpoint.desktop
+application/vnd.openxmlformats-officedocument.presentationml.slideshow=onyz-winmode-powerpoint.desktop
+application/vnd.ms-powerpoint.presentation.macroEnabled.12=onyz-winmode-powerpoint.desktop
+application/vnd.ms-outlook=onyz-winmode-outlook.desktop
+application/onenote=onyz-winmode-onenote.desktop
+application/vnd.ms-access=onyz-winmode-access.desktop
+application/x-msaccess=onyz-winmode-access.desktop
+application/x-mspublisher=onyz-winmode-publisher.desktop
+application/vnd.visio=onyz-winmode-visio.desktop
+application/vnd.ms-visio.drawing=onyz-winmode-visio.desktop

@@ -1,0 +1,14 @@
+[
+ {"ask": "how do i make the text bigger", "accept": ["using/displays", "using/accessibility", "page:display", "page:accessibility", "page:textsize"]},
+ {"ask": "my laptop dies too quickly", "accept": ["page:power"]},
+ {"ask": "someone changed my wallpaper, how do i put a new one", "accept": ["page:background", "wallpaper"]},
+ {"ask": "get back a file i threw away", "accept": ["recycle-bin", "restore", "backup"]},
+ {"ask": "print a document", "accept": ["printer"]},
+ {"ask": "put word on this computer", "accept": ["windows-mode", "microsoft-365", "windowsmode"]},
+ {"ask": "stop the screen going orange at night", "accept": ["night"]},
+ {"ask": "how can i record what is on my screen", "accept": ["apps/capture"]},
+ {"ask": "sign in with my finger", "accept": ["fingerprint", "page:signin"]},
+ {"ask": "copy my photos somewhere safe", "accept": ["backup"]},
+ {"ask": "nothing comes out of the speakers", "accept": ["sound"]},
+ {"ask": "use two monitors", "accept": ["display"]}
+]

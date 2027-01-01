@@ -1,0 +1,33 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Source: https://github.com/MeerTech0/Onyz-OS
+
+Files: *
+Copyright: Onyz OS Developers
+License: GPL-3
+ This package is free software; you can redistribute it and/or modify it
+ under the terms of the GNU General Public License as published by the Free
+ Software Foundation, version 3 of the License.
+ .
+ The full text of the licence is in /usr/share/common-licenses/GPL-3.
+
+Files: model/model_quantized.onnx model/vocab.txt
+Copyright: the sentence-transformers authors (all-MiniLM-L6-v2),
+ the Transformers.js author (the ONNX and 8 bit conversion),
+ the Google AI Language Team authors (BERT's vocabulary)
+License: Apache-2.0
+Comment: Unchanged from https://huggingface.co/Xenova/all-MiniLM-L6-v2 at the
+ revision in model/REVISION, made from
+ https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
+
+License: Apache-2.0
+ Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ use this file except in compliance with the License. You may obtain a copy
+ of the License at http://www.apache.org/licenses/LICENSE-2.0
+ .
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ License for the specific language governing permissions and limitations
+ under the License.
+ .
+ The full text of the licence is in /usr/share/common-licenses/Apache-2.0.

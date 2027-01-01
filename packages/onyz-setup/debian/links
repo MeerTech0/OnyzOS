@@ -1,0 +1,2 @@
+usr/lib/systemd/user/onyz-setup-wallet.service usr/lib/systemd/user/plasma-workspace.target.wants/onyz-setup-wallet.service
+usr/lib/systemd/user/onyz-wallet-notice.service usr/lib/systemd/user/plasma-workspace.target.wants/onyz-wallet-notice.service

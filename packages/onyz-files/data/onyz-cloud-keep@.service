@@ -1,0 +1,12 @@
+[Unit]
+Description=Keep pinned files of cloud drive %i on this PC
+Documentation=file:/usr/libexec/onyz/cloud-drive
+Requisite=onyz-cloud@%i.service
+After=onyz-cloud@%i.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/onyz/cloud-drive keep %i
+Nice=19
+IOSchedulingClass=idle
+CPUSchedulingPolicy=idle

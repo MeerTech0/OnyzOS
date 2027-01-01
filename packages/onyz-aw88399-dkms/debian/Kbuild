@@ -1,0 +1,12 @@
+# The four modules the kernel builds for SND_HDA_SCODEC_AW88399_I2C, with the
+# kernel's own module names.
+ccflags-y += -I$(src)/sound/hda/common
+
+snd-soc-aw88395-lib-y := sound/soc/codecs/aw88395/aw88395_lib.o \
+			 sound/soc/codecs/aw88395/aw88395_device.o
+snd-soc-aw88399-lib-y := sound/soc/codecs/aw88399-lib.o
+snd-hda-scodec-aw88399-y := sound/hda/codecs/side-codecs/aw88399_hda.o
+snd-hda-scodec-aw88399-i2c-y := sound/hda/codecs/side-codecs/aw88399_hda_i2c.o
+
+obj-m += snd-soc-aw88395-lib.o snd-soc-aw88399-lib.o
+obj-m += snd-hda-scodec-aw88399.o snd-hda-scodec-aw88399-i2c.o

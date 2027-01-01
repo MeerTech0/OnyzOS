@@ -1,0 +1,6 @@
+winmode/__init__.py usr/lib/onyz/winmode/winmode
+winmode/compat.py usr/lib/onyz/winmode/winmode
+winmode/run.py usr/lib/onyz/winmode/winmode
+bin/wild-run usr/bin
+data/compat/00-onyz.json usr/share/onyz/compat
+data/org.onyz.run.desktop usr/share/applications

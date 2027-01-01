@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=org.onyz.Protect
+Exec=/bin/false
+User=root
+SystemdService=onyz-protectd.service

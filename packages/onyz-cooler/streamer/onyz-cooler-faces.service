@@ -1,0 +1,22 @@
+[Unit]
+Description=Onyz OS Cooler: the faces on the cooler's screen
+PartOf=graphical-session.target
+After=graphical-session.target
+# Only on a PC with a supported cooler (udev names its USB device, see
+# 70-onyz-cooler.rules, and starts this unit when one is plugged in), or
+# once more after one has gone, to take Cooler out of Start.
+ConditionPathExists=|/dev/onyz-cooler
+ConditionPathExists=|%C/onyz-cooler/offered
+StartLimitIntervalSec=120
+StartLimitBurst=4
+
+[Service]
+Type=exec
+ExecStart=/usr/libexec/onyz/onyz-cooler-faces
+# It leaves by itself, without an error, when the session cannot draw the
+# faces; anything else is worth a few more tries and no more.
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

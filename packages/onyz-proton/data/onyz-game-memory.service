@@ -1,0 +1,11 @@
+[Unit]
+Description=Huge pages for apps while a game runs
+ConditionPathExists=/usr/libexec/onyz/memory-mode
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=/usr/bin/touch /run/onyz-game-memory
+ExecStart=/usr/libexec/onyz/memory-mode
+ExecStopPost=-/usr/bin/unlink /run/onyz-game-memory
+ExecStopPost=/usr/libexec/onyz/memory-mode

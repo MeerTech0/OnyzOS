@@ -1,0 +1,134 @@
+#!/bin/sh
+# Start-up recovery in the start-up menu (onyz-recovery):
+#
+# - Counts starts. GRUB has no arithmetic, so onyz_tries is a string, "",
+#   "1" or "2", kept in grubenv on the unencrypted /boot. onyz-boot-ok
+#   clears it once a session reaches the desktop. On the third start in a
+#   row without that, start-up recovery starts instead.
+# - Holding Shift while the PC starts also starts recovery. Esc still shows
+#   the menu.
+# - "Start-up recovery" boots the reset copy kept inside the encrypted disk,
+#   with its own kernel and initramfs from /boot/onyz-recovery. Nothing of
+#   the installed system runs.
+# - A new kernel gets one start. If that start doesn't reach the desktop,
+#   the PC starts "Onyz OS (previous version)" (onyz-base's 10_onyz)
+#   from then on, until a newer kernel arrives or the new one is picked from
+#   the menu and works. onyz_kernel_ok is the last kernel that reached the
+#   desktop (recovery-boot), onyz_kernel_tried the new one given its start.
+# - On Btrfs, "Restore points" lists each restore point whose kernel is
+#   still on /boot, to start it on a layer in memory.
+set -e
+
+. "$pkgdatadir/grub-mkconfig_lib"
+
+dir=$(make_system_path_relative_to_its_root /boot | sed 's,/*$,,')
+prepare=$(prepare_grub_to_access_device "$GRUB_DEVICE_BOOT" | grub_add_tab)
+fstype=$(findmnt -no FSTYPE / 2>/dev/null || true)
+fsuuid=${GRUB_DEVICE_UUID:-}
+luks=$(awk '!/^#/ && $2 ~ /^UUID=/ {sub("UUID=", "", $2); print $2; exit}' /etc/crypttab 2>/dev/null || true)
+args="$GRUB_CMDLINE_LINUX quiet splash loglevel=3 rd.udev.log_level=3 vt.global_cursor_default=0"
+
+lang=$(sed -n 's/^LANG=\([^.]*\).*/\1/p' /etc/default/locale 2>/dev/null | head -n 1)
+layout=$(sed -n 's/^XKBLAYOUT="\{0,1\}\([^",]*\).*/\1/p' /etc/default/keyboard 2>/dev/null | head -n 1)
+case "$layout" in
+gb) keymap=uk ;;
+*) keymap=$layout ;;
+esac
+
+case "$fstype" in
+btrfs) livedir="@reset/LiveOS" ;;
+*) livedir="var/lib/onyz/reset/LiveOS" ;;
+esac
+
+have_recovery=
+if [ -f /boot/onyz-recovery/vmlinuz ] && [ -f /boot/onyz-recovery/initrd.img ] \
+    && [ -f /var/lib/onyz/reset/LiveOS/squashfs.img ] && [ -n "$fsuuid" ]; then
+    have_recovery=1
+fi
+
+# onyz_why is set by /usr/libexec/onyz/recovery-boot: Settings asked for
+# start-up recovery once (Restart now, Reset).
+device_id=$(grub_get_device_id "$GRUB_DEVICE")
+echo 'insmod keystatus'
+echo 'set onyz_reason="${onyz_why}"'
+echo 'if [ -n "${onyz_why}" ]; then'
+echo '	set onyz_why='
+echo '	save_env onyz_why'
+echo 'fi'
+# Safe mode (start-up recovery > More options): Onyz OS's safe graphics
+# entry, with NVIDIA's modules kept out and startup apps skipped
+# (onyz-safe-mode generator).
+echo 'if [ "${onyz_reason}" = "safe" ]; then'
+echo "	set default=\"onyz-safe-graphics-$device_id\""
+echo '	set onyz_safe="onyz.safe=1 module_blacklist=nvidia,nvidia_drm,nvidia_modeset,nvidia_uvm"'
+echo '	export onyz_safe'
+if [ -n "$have_recovery" ]; then
+    echo 'elif [ -n "${onyz_reason}" ]; then'
+    echo '	set default="onyz-recovery"'
+fi
+echo 'fi'
+# Remove everything wipes the disk the recovery system came from, so that
+# start copies it into memory first.
+echo 'if [ "${onyz_reason}" = "reset-everything" ]; then'
+echo '	set onyz_ram="rd.live.ram=1"'
+echo 'fi'
+newest=$(for f in /boot/vmlinuz-*; do
+    if grub_file_is_not_garbage "$f"; then echo "${f#/boot/vmlinuz-}"; fi
+done | version_sort -r | head -n 2)
+if [ "$(echo "$newest" | wc -l)" = 2 ]; then
+    newest=$(echo "$newest" | sed -n 1p)
+    echo "if [ -n \"\${onyz_kernel_ok}\" ]; then"
+    echo "	if [ \"\${onyz_kernel_ok}\" != \"$newest\" ]; then"
+    echo "		if [ \"\${onyz_kernel_tried}\" = \"$newest\" ]; then"
+    echo "			set default=\"onyz-previous-$device_id\""
+    echo "		elif [ -z \"\${onyz_reason}\" ]; then"
+    echo "			set onyz_kernel_tried=\"$newest\""
+    echo "			save_env onyz_kernel_tried"
+    echo "		fi"
+    echo "	fi"
+    echo "fi"
+fi
+echo 'if [ "${onyz_tries}" = "2" ]; then'
+echo '	set onyz_tries='
+echo '	save_env onyz_tries'
+echo '	set onyz_reason=failed'
+if [ -n "$have_recovery" ]; then
+    echo '	set default="onyz-recovery"'
+else
+    # No recovery system yet: show the menu, with the previous kernel.
+    echo '	set timeout_style=menu'
+    echo '	set timeout=-1'
+fi
+echo 'elif [ "${onyz_tries}" = "1" ]; then'
+echo '	set onyz_tries=2'
+echo '	save_env onyz_tries'
+echo 'else'
+echo '	set onyz_tries=1'
+echo '	save_env onyz_tries'
+echo 'fi'
+
+if [ -n "$have_recovery" ]; then
+    echo 'if keystatus --shift; then'
+    echo '	set default="onyz-recovery"'
+    echo '	set onyz_reason=shift'
+    echo 'fi'
+    echo 'export onyz_reason'
+    echo 'export onyz_ram'
+    gettext_printf "Found start-up recovery: %s\n" "/boot/onyz-recovery" >&2
+    extra=
+    if [ -n "$luks" ]; then extra="$extra rd.luks.uuid=$luks rd.luks.options=discard"; fi
+    if [ -n "$keymap" ]; then extra="$extra rd.vconsole.keymap=$keymap"; fi
+    if [ -n "$lang" ]; then extra="$extra onyz.lang=$lang"; fi
+    echo "menuentry 'Start-up recovery' --class onyz-recovery --class gnu-linux --class os --unrestricted \$menuentry_id_option 'onyz-recovery' {"
+    echo "	load_video"
+    echo "	insmod gzio"
+    printf '%s\n' "$prepare"
+    echo "	linux	$dir/onyz-recovery/vmlinuz root=live:UUID=$fsuuid rd.live.image rd.live.overlay.overlayfs=1 rd.live.dir=$livedir$extra onyz.mode=recovery onyz.recovery=\${onyz_reason} \${onyz_ram} $args"
+    echo "	initrd	$dir/onyz-recovery/initrd.img"
+    echo "}"
+fi
+
+# Btrfs restore points, newest first, each with its own kernel.
+if [ "$fstype" = btrfs ] && [ -r /.snapshots/index.json ] && command -v python3 >/dev/null; then
+    python3 -I /usr/libexec/onyz/restore-points-menu "$dir" "$fsuuid" "$args" || true
+fi

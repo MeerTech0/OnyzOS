@@ -1,0 +1,15 @@
+[Unit]
+Description=Check for updates as the screen is locked
+Documentation=file:///usr/libexec/onyz/updates-background
+ConditionKernelCommandLine=!onyz.mode=recovery
+ConditionKernelCommandLine=!onyz.snapshot
+ConditionKernelCommandLine=!rd.live.image
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/libexec/onyz/updates-background allowed
+ExecStart=/usr/libexec/onyz/updates-background away
+TimeoutStartSec=20min
+Slice=upkeep.slice
+Nice=10
+IOSchedulingClass=idle

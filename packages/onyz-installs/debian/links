@@ -1,0 +1,2 @@
+usr/share/onyz-installs/apt.conf etc/apt/apt.conf.d/20onyz-installs
+usr/share/onyz-installs/dpkg.cfg etc/dpkg/dpkg.cfg.d/onyz-installs

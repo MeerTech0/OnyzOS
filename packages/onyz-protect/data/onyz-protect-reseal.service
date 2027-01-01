@@ -1,0 +1,10 @@
+[Unit]
+Description=Seal the TPM key to the next start (Protect this PC)
+ConditionPathExists=/var/lib/onyz-protect/tpm-open.json
+
+[Service]
+Type=oneshot
+# An update changes these files several times over: once, when it settles.
+ExecStartPre=/usr/bin/sleep 5
+ExecStart=/usr/libexec/onyz/onyz-protectd --reseal
+Nice=10

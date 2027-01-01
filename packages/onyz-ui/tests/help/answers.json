@@ -1,0 +1,8 @@
+{
+    "sure thing": { "level": "sure", "results": [
+        { "id": "page:nightlight", "kind": "page", "title": "Night light", "page": "nightlight" },
+        { "id": "using/displays#brightness", "kind": "guide", "title": "Brightness", "page": "" }
+    ] },
+    "slow one": { "wait": 500, "level": "sure", "results": [] },
+    "maybe thing": { "level": "maybe", "results": [ { "id": "apps/pdf", "kind": "guide", "title": "PDF", "page": "" } ] }
+}

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Tidy Windows app shortcuts
+Exec=onyz-appbridge --tidy
+NoDisplay=true
+X-KDE-autostart-phase=2

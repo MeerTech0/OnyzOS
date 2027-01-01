@@ -1,0 +1,4 @@
+{
+    "far-topic": { "app": "org.onyz.test", "target": "far", "say": "Press it." },
+    "never-topic": { "app": "org.onyz.test", "target": "never", "say": "Nothing." }
+}

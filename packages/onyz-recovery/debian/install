@@ -1,0 +1,9 @@
+files/apt/80onyz-restore-points etc/apt/apt.conf.d/
+files/kernel/zz-onyz-restore-points etc/kernel/postrm.d/
+files/polkit/org.onyz.recovery.policy files/polkit/org.onyz.rewind.policy usr/share/polkit-1/actions/
+files/systemd/*.service files/systemd/*.timer usr/lib/systemd/system/
+files/systemd/swap-file-creator.service.d files/systemd/docker.service.d files/systemd/containerd.service.d usr/lib/systemd/system/
+files/dracut/91onyz-restore usr/lib/dracut/modules.d/
+files/grub/15_onyz_recovery usr/lib/onyz/grub.d/
+files/generator/onyz-safe-mode usr/lib/systemd/user-generators/
+files/autostart/onyz-restore-preview.desktop etc/xdg/autostart/

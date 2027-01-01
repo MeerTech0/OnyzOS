@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "meertech0@users.noreply.github.com",
+                "Name": "Onyz OS"
+            }
+        ],
+        "Description": "Live window previews on dark glass, as drawn in the Onyz OS Design System",
+        "Icon": "preferences-system-windows-switcher-thumbnail-grid",
+        "Id": "org.onyz.switcher",
+        "License": "GPL-3.0-or-later",
+        "Name": "Onyz OS",
+        "Version": "0.1.0",
+        "Website": "https://onyz.io"
+    },
+    "X-Plasma-API": "declarativeappletscript"
+}

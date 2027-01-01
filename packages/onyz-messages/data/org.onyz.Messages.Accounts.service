@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.onyz.Messages.Accounts
+Exec=/usr/libexec/onyz/onyz-messages-accounts
+SystemdService=onyz-messages-accounts.service

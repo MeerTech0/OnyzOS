@@ -1,0 +1,3 @@
+usr/lib/systemd/user/onyz-location.service usr/lib/systemd/user/graphical-session.target.wants/onyz-location.service
+usr/lib/systemd/user/onyz-chromium-scale.path usr/lib/systemd/user/graphical-session.target.wants/onyz-chromium-scale.path
+usr/lib/systemd/user/onyz-chromium-scale.service usr/lib/systemd/user/graphical-session.target.wants/onyz-chromium-scale.service

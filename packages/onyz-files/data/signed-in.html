@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="@LANG@" dir="@DIR@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>{{ if .OK }}@OK_TITLE@{{ else }}@NO_TITLE@{{ end }}</title>
+<link rel="icon" href="@APP_ICON@">
+<style>
+:root { --bg: #f3f3f3; --ink: #1c1d20; --muted: #5f6269; --line: rgba(0,0,0,.16); --good: #1f8f57; --bad: #c0392f; color-scheme: light }
+@media (prefers-color-scheme: dark) { :root { --bg: #181a22; --ink: #fff; --muted: rgba(255,255,255,.72); --line: rgba(255,255,255,.2); --good: #5fd38d; --bad: #ff8a80; color-scheme: dark } }
+* { box-sizing: border-box }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 32px 24px 12vh; background: var(--bg); color: var(--ink); font: 400 16px/1.55 "Albert Sans", system-ui, sans-serif }
+main { width: 100%; max-width: 460px; text-align: center }
+.link { display: flex; align-items: center; justify-content: center; margin-bottom: 34px }
+.link img { width: 72px; height: 64px; object-fit: contain; flex: none }
+.wire { position: relative; width: 116px; height: 34px; margin: 0 18px; flex: none }
+.wire i { position: absolute; top: 16px; height: 2px; border-radius: 1px; background: var(--line) }
+.wire i:nth-child(1) { left: 0; width: 34px }
+.wire i:nth-child(2) { right: 0; width: 34px }
+.wire svg { position: absolute; left: 41px; top: 0; width: 34px; height: 34px; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round }
+.good svg { stroke: var(--good) } .good i { background: var(--good) }
+.bad svg { stroke: var(--bad) }
+h1 { font-size: 28px; line-height: 1.25; font-weight: 500; margin: 0 0 10px; text-wrap: balance }
+p { margin: 0; color: var(--muted); text-wrap: balance }
+@media (prefers-reduced-motion: no-preference) {
+  .good i:nth-child(1) { animation: grow .34s cubic-bezier(.2,.8,.3,1) both; transform-origin: 0 50% }
+  .good i:nth-child(2) { animation: grow .34s .1s cubic-bezier(.2,.8,.3,1) both; transform-origin: 100% 50% }
+  .good path { stroke-dasharray: 26; animation: draw .36s .32s ease-out both }
+  .bad i { animation: apart .4s cubic-bezier(.2,.8,.3,1) both }
+  .bad i:nth-child(2) { --by: -7px }
+}
+@keyframes grow { from { transform: scaleX(0) } }
+@keyframes draw { from { stroke-dashoffset: 26 } to { stroke-dashoffset: 0 } }
+@keyframes apart { from { transform: translateX(var(--by, 7px)) } }
+</style>
+</head>
+<body>
+<main>
+<div class="link" aria-hidden="true">
+<img src="@LOGO@" alt="">
+<span class="wire {{ if .OK }}good{{ else }}bad{{ end }}"><i></i><i></i>{{ if .OK }}<svg viewBox="0 0 34 34"><path d="M9 17.500l5.500 5.500L25 12"/></svg>{{ else }}<svg viewBox="0 0 34 34"><path d="M11 11l12 12M23 11L11 23"/></svg>{{ end }}</span>
+<img src="@APP_ICON@" alt="">
+</div>
+{{ if .OK }}<h1>@OK_TITLE@</h1>
+<p>@OK_TEXT@</p>{{ else }}<h1>@NO_TITLE@</h1>
+<p>{{ if eq .Name "Auth Error" }}@NO_ACCESS@{{ else }}@NO_EXPIRED@{{ end }}</p>{{ end }}
+</main>
+</body>
+</html>

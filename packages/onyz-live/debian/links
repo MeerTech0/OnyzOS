@@ -1,0 +1,2 @@
+usr/lib/systemd/system/onyz-live-language.service etc/systemd/system/multi-user.target.wants/onyz-live-language.service
+usr/lib/systemd/system/onyz-live-messages.service etc/systemd/system/sysinit.target.wants/onyz-live-messages.service

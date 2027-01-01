@@ -1,0 +1,108 @@
+Description: Solid menus in Kvantum while Transparency effects are off
+ The OnyzOS themes draw menus and tooltips as glass. With the switch in
+ Settings > Personalisation off nothing blurs what is behind them and the
+ window showed through, so they are drawn solid then, and follow the switch
+ while the app is open.
+Author: Onyz OS Developers <meertech0@users.noreply.github.com>
+Forwarded: not-needed
+
+--- a/Kvantum/style/Kvantum.cpp
++++ b/Kvantum/style/Kvantum.cpp
+@@ -150,6 +150,7 @@
+ 
+ static QColor onyzSystemAccent();
+ static QString onyzSchemeVariant();
++static bool onyzSolid();
+ 
+ Style::Style(bool useDark) : QCommonStyle()
+ {
+@@ -239,6 +240,7 @@
+   {
+     theme = onyzVariant_ = onyzSchemeVariant();
+     onyzAccent_ = onyzSystemAccent().name();
++    onyzSolid_ = onyzSolid();
+     onyzFollowScheme();
+   }
+   /* Onyz OS: OnyzOSOffice and OnyzOSOfficeLight are the same theme with the
+@@ -249,6 +251,7 @@
+     onyzVariant_ = onyzSchemeVariant();
+     theme = onyzVariant_ == KL1("OnyzOSLight") ? KL1("OnyzOSOfficeLight") : KL1("OnyzOSOffice");
+     onyzAccent_ = onyzSystemAccent().name();
++    onyzSolid_ = onyzSolid();
+     onyzFollowScheme();
+   }
+ 
+@@ -548,6 +551,21 @@
+   return scheme.contains(QLatin1String("Light")) ? QStringLiteral("OnyzOSLight") : QStringLiteral("OnyzOS");
+ }
+ 
++/* Onyz OS: with Transparency effects off (Settings > Personalisation, which
++   is KWin's blur) nothing blurs what is behind a menu, so its glass is drawn
++   solid, as OnyzOS.UI's Style draws it in the Onyz OS apps. */
++static bool onyzSolid()
++{
++  QString home = QString::fromLocal8Bit(qgetenv("XDG_CONFIG_HOME"));
++  if (home.isEmpty())
++    home = QDir::homePath() + QLatin1String("/.config");
++  const QString file = home + QLatin1String("/kwinrc");
++  if (!QFile::exists(file))
++    return false;
++  QSettings kwin(file, QSettings::IniFormat);
++  return !kwin.value(QLatin1String("Plugins/blurEnabled"), true).toBool();
++}
++
+ /* Onyz OS: light and dark mode switch at sunrise and sunset with apps open,
+    and the accent can change any time. Kvantum reads its theme once, so the
+    style watches kdeglobals and, when the variant or the accent changes,
+@@ -573,7 +591,8 @@
+   connect(settle, &QTimer::timeout, this, [this, path] {
+     if (QFile::exists(path) && !onyzWatcher_->files().contains(path))
+       onyzWatcher_->addPath(path);
+-    if (onyzSchemeVariant() == onyzVariant_ && onyzSystemAccent().name() == onyzAccent_)
++    if (onyzSchemeVariant() == onyzVariant_ && onyzSystemAccent().name() == onyzAccent_
++        && onyzSolid() == onyzSolid_)
+       return;
+     /* Not from here: setting a new style deletes this one. */
+     QTimer::singleShot(0, qApp, [] {
+@@ -616,18 +635,29 @@
+   QSettings theme(config, QSettings::IniFormat);
+   const QStringList drawn = theme.value(QLatin1String("General/accent_colors")).toStringList();
+   const QColor accent = onyzSystemAccent();
+-  if (drawn.size() != 3 || !accent.isValid() || accent == QColor(0x8f, 0xb4, 0xff))
++  const bool recolour = drawn.size() == 3 && accent.isValid() && accent != QColor(0x8f, 0xb4, 0xff);
++  /* Only the Onyz OS themes name their accent colours. */
++  const bool solid = drawn.size() == 3 && onyzSolid();
++  if (!recolour && !solid)
+   {
+     renderer->load(svgPath);
+     return;
+   }
++  QString svg = QString::fromUtf8(svgFile.readAll());
++  /* 0.96 is the glass of the menus and tooltips and nothing else. */
++  if (solid)
++    svg.replace(QLatin1String("fill-opacity=\"0.96\""), QLatin1String("fill-opacity=\"1\""));
++  if (!recolour)
++  {
++    renderer->load(svg.toUtf8());
++    return;
++  }
+   const QColor window(theme.value(QLatin1String("GeneralColors/window.color")).toString());
+   const bool dark = !window.isValid() || window.lightnessF() < 0.5;
+   const QColor base = dark ? accent : onyzDeepen(accent, 0.676, 0.527, 4.5);
+   const QList<QColor> wanted = {base,
+                                 dark ? base.lighter(108) : base.darker(108),
+                                 dark ? base.darker(108) : base.darker(118)};
+-  QString svg = QString::fromUtf8(svgFile.readAll());
+   /* two passes, so a new colour that happens to equal an old one is not
+      swapped twice */
+   for (int i = 0; i < 3; ++i)
+--- a/Kvantum/style/Kvantum.h
++++ b/Kvantum/style/Kvantum.h
+@@ -458,6 +458,7 @@
+        either changes. */
+     void onyzFollowScheme();
+     QString onyzVariant_, onyzAccent_;
++    bool onyzSolid_ = false;
+     QFileSystemWatcher *onyzWatcher_ = nullptr;
+ 
+     QTimer *opacityTimer_, *opacityTimerOut_;

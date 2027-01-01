@@ -1,0 +1,22 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+CFLAGS += $(shell dpkg-buildflags --get CFLAGS) $(shell dpkg-buildflags --get CPPFLAGS) -Wall -Wextra
+
+override_dh_auto_build:
+	$(CC) $(CFLAGS) $(shell dpkg-buildflags --get LDFLAGS) -o src/onyz-encrypt-start src/onyz-encrypt-start.c $$(pkg-config --cflags --libs libcryptsetup)
+
+override_dh_auto_install:
+
+# Windows checkouts lose the executable bit; these must run.
+execute_after_dh_fixperms:
+	chmod 0755 debian/onyz-protect/usr/libexec/onyz/onyz-protectd
+	chmod 0755 debian/onyz-protect/usr/libexec/onyz/onyz-cold
+	chmod 0755 debian/onyz-protect/usr/lib/onyz-protect/cold-resume.sh
+	chmod 0755 debian/onyz-protect/usr/lib/systemd/system-sleep/onyz-sleep-cold
+	chmod 0755 debian/onyz-protect/usr/lib/systemd/system-sleep/onyz-sleep-encrypt
+	chmod 0755 debian/onyz-protect/usr/lib/dracut/modules.d/95onyz-protect/module-setup.sh
+	chmod 0755 debian/onyz-protect/usr/lib/dracut/modules.d/96onyz-encrypt/module-setup.sh
+	chmod 0755 debian/onyz-protect/usr/lib/dracut/modules.d/96onyz-encrypt/onyz-encrypt-boot

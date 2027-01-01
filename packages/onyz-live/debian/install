@@ -1,0 +1,13 @@
+files/90-onyz-live.conf etc/sddm.conf.d/
+files/90-onyz-live etc/sudoers.d/
+files/dracut/90onyz-check usr/lib/dracut/modules.d/
+files/session/onyz-live.desktop usr/share/wayland-sessions/
+files/session/live-session usr/libexec/onyz-live/
+files/dev/onyz-dev-only.conf usr/lib/systemd/system/qemu-guest-agent.service.d/
+files/systemd/onyz-live.conf etc/systemd/system/sddm.service.d/
+files/session/live-language usr/libexec/onyz-live/
+files/languages usr/share/onyz-live/
+files/polkit/40-onyz-live-keyboard.rules usr/share/polkit-1/rules.d/
+files/systemd/onyz-live-language.service usr/lib/systemd/system/
+files/systemd/onyz-live-messages.service usr/lib/systemd/system/
+files/systemd/user-kwin/onyz-live-locale1.conf usr/lib/systemd/user/plasma-kwin_wayland.service.d/

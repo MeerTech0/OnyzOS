@@ -1,0 +1,15 @@
+[Unit]
+Description=Messengers connected to Onyz OS Messages
+PartOf=graphical-session.target
+After=graphical-session.target onyz-link.service
+
+[Service]
+Type=dbus
+BusName=org.onyz.Messages.Accounts
+ExecStart=/usr/libexec/onyz/onyz-messages-accounts
+Restart=on-failure
+RestartSec=3
+Slice=background.slice
+
+[Install]
+WantedBy=graphical-session.target

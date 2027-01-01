@@ -1,0 +1,12 @@
+[Unit]
+Description=Notice when the sign-in screen has a new language
+ConditionKernelCommandLine=!onyz.mode=recovery
+ConditionKernelCommandLine=!onyz.snapshot
+
+# greeter-access writes who signed in or out here.
+[Path]
+PathChanged=/var/lib/sddm/.local/state/onyz/last-account
+Unit=onyz-language.service
+
+[Install]
+WantedBy=paths.target

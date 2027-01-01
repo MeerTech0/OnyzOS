@@ -1,0 +1,11 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	dh_auto_configure -- -Wno-dev -DCMAKE_BUILD_TYPE=Release
+
+# Off until a messenger is connected, which turns it on for that person.
+override_dh_installsystemduser:
+	dh_installsystemduser --no-enable

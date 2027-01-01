@@ -1,0 +1,26 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+# The build normalises every source file to 0644; grub-mkconfig only runs the
+# scripts in /etc/grub.d that are executable.
+execute_after_dh_fixperms:
+	chmod 0755 debian/onyz-base/usr/lib/onyz/grub.d/*
+	chmod 0755 debian/onyz-base/usr/libexec/onyz/crypttab-speed
+	chmod 0755 debian/onyz-base/usr/libexec/onyz/windows-clock
+	chmod 0755 debian/onyz-base/usr/libexec/onyz/memory-mode
+	chmod 0755 debian/onyz-base/usr/libexec/onyz/wifi-country
+	chmod 0755 debian/onyz-base/usr/libexec/onyz/fstab-cifs
+	chmod 0755 debian/onyz-base/usr/libexec/onyz/live-mode-apparmor-needed
+	chmod 0755 debian/onyz-base/usr/libexec/onyz/update-grub
+	chmod 0755 debian/onyz-base/usr/libexec/onyz/guest-account
+	chmod 0755 debian/onyz-base/usr/lib/onyz/advanced-protection.d/guest
+	chmod 0755 debian/onyz-base/usr/sbin/mount.ntfs3
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	sh tests/mount-ntfs3-test.sh
+	sh tests/fstab-cifs-test.sh
+	sh tests/wifi-country-test.sh
+endif

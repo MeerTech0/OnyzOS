@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.onyz.Link
+Exec=/usr/libexec/onyz/onyz-link --type desktop
+SystemdService=onyz-link.service

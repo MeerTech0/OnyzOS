@@ -1,0 +1,16 @@
+# Updates, their clean-up and the measuring of restore points. A weight only
+# counts between neighbours, so CPUWeight=20 on a service inside system.slice
+# held it back against other services and not against the desktop, which got
+# two thirds of the processor at best (user.slice has 200, system.slice 100).
+# Beside those two, 20 is a real 20: the desktop and its apps get about ten
+# times as much whenever they want it. With the PC idle nothing is held back.
+#
+# No memory limit on purpose: building the start-up files or a graphics
+# driver takes what it takes, and an update that is starved halfway is worse
+# than one that is slow.
+[Unit]
+Description=Updates and upkeep in the background
+
+[Slice]
+CPUWeight=20
+IOWeight=20

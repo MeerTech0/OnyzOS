@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.onyz.WindowsMode1
+Exec=/usr/bin/onyz-winmode agent
+SystemdService=onyz-winmode-agent.service

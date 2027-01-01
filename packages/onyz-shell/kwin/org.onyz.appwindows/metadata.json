@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "meertech0@users.noreply.github.com",
+                "Name": "Onyz OS"
+            }
+        ],
+        "Description": "Windows key + backtick steps through the open windows of the app you are using",
+        "EnabledByDefault": true,
+        "Id": "org.onyz.appwindows",
+        "License": "GPL-3.0-or-later",
+        "Name": "Same app windows",
+        "Version": "0.1.0",
+        "Website": "https://onyz.io"
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

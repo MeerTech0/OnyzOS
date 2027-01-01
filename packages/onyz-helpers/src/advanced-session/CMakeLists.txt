@@ -1,0 +1,5 @@
+qt_add_executable(onyz-advanced-session main.cpp)
+target_link_libraries(onyz-advanced-session PRIVATE Qt6::Core Qt6::DBus)
+target_compile_options(onyz-advanced-session PRIVATE -Wall -Wextra)
+target_compile_definitions(onyz-advanced-session PRIVATE QT_NO_CAST_FROM_ASCII)
+install(TARGETS onyz-advanced-session RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/onyz)

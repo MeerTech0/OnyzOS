@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.onyz.Search1
+Exec=@CMAKE_INSTALL_PREFIX@/libexec/onyz/onyz-search
+SystemdService=onyz-search.service

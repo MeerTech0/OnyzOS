@@ -1,0 +1,18 @@
+#!/bin/sh
+# Screen recording (Capture, screen sharing) encodes through KPipeWire, which
+# picks the first VA-API device for hardware H.264. With an NVIDIA card that is
+# usually the Intel or AMD chip beside it while the frames come from the NVIDIA
+# card, and the recording crashes. So any PC with an NVIDIA card is told to use
+# the card's own encoder, which build/patches/kpipewire adds; KPipeWire falls
+# back to the processor when there is no NVIDIA driver. A KPipeWire without
+# that patch would record nothing, so it gets x264 on the processor.
+for vendor in /sys/class/drm/renderD*/device/vendor; do
+    if [ "$(cat "$vendor" 2>/dev/null)" = "0x10de" ]; then
+        if grep -q h264_nvenc /usr/lib/*/libKPipeWireRecord.so.6 2>/dev/null; then
+            echo "KPIPEWIRE_FORCE_ENCODER=h264_nvenc"
+        else
+            echo "KPIPEWIRE_FORCE_ENCODER=libx264"
+        fi
+        exit 0
+    fi
+done

@@ -1,0 +1,4 @@
+[portal]
+DBusName=org.freedesktop.impl.portal.desktop.onyz
+Interfaces=org.freedesktop.impl.portal.FileChooser
+UseIn=KDE

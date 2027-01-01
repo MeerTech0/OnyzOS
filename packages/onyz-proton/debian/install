@@ -1,0 +1,8 @@
+data/onyz-proton usr/bin
+data/settings-windows-drives usr/libexec/onyz
+data/pinned.json usr/share/onyz-proton
+tool/onyz-run usr/share/onyz-proton
+data/org.onyz.windows-drives.policy usr/share/polkit-1/actions
+data/onyz-game-scheduler.service usr/lib/systemd/system
+data/onyz-game-memory.service usr/lib/systemd/system
+data/50-onyz-game-scheduler.rules usr/share/polkit-1/rules.d

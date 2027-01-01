@@ -1,0 +1,26 @@
+# Which app a guide, or one section of it, is about: the address, then the
+# app's desktop file without ".desktop". A section with no line of its own
+# has its article's app; "-" is for none.
+apps/anti-cheat                                   -
+apps/backup                                       org.onyz.backup
+apps/capture                                      org.onyz.screenshot
+apps/cooler                                       org.onyz.cooler
+apps/notes-music-videos-and-archive#notes         org.onyz.notes
+apps/notes-music-videos-and-archive#music         org.onyz.music
+apps/notes-music-videos-and-archive#videos        org.onyz.videos
+apps/notes-music-videos-and-archive#archive       org.onyz.archive
+apps/disks                                        org.onyz.disks
+apps/pdf                                          org.onyz.pdf
+apps/pictures                                     org.onyz.pictures
+apps/remote                                       org.onyz.remote
+apps/task-manager                                 org.onyz.taskmanager
+apps/terminal                                     org.onyz.terminal
+apps/the-store                                    org.onyz.store
+apps/voice                                        org.onyz.voice
+apps/write-tables-and-slides#presenting-with-slides libreoffice-impress
+troubleshooting/report-a-problem                  org.onyz.report
+troubleshooting/slow-pc                           org.onyz.taskmanager
+using/calendar                                    org.onyz.calendar
+using/files                                       org.onyz.files
+using/mail                                        org.onyz.mail
+using/can-onyz-os#take-a-photo-with-the-webcam    org.onyz.camera

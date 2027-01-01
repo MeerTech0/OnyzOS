@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Windows app installer
+Comment=Install Windows programs
+Exec=onyz-appbridge %f
+Icon=onyz-windows-app
+NoDisplay=true
+Terminal=false
+StartupNotify=false

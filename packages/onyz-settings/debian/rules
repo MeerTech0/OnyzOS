@@ -1,0 +1,39 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	dh_auto_configure -- -Wno-dev
+
+# Mono audio is a choice in Settings > Accessibility, switched on per
+# person (systemctl --user enable); debhelper would otherwise enable it for
+# every account on install.
+override_dh_installsystemduser:
+	dh_installsystemduser --no-enable
+
+# Wi-Fi and Bluetooth switching themselves off is off until chosen in
+# Advanced protection, whose hook enables the service; every other system
+# unit is on from install. The graphics driver trial counts start-ups, so an
+# update must never start it: only a start-up does.
+# onyz-auto-update is what installs this package on most PCs: stopped by its
+# own upgrade, it never noted the result or asked for the restart.
+override_dh_installsystemd:
+	dh_installsystemd --no-enable --no-start onyz-radios-idle.service
+	dh_installsystemd --no-enable --no-start --no-stop-on-upgrade onyz-apps-online.service onyz-apps-online-list.service
+	dh_installsystemd --no-start onyz-graphics-driver-trial.service
+	dh_installsystemd --no-start onyz-graphics-driver-fallback.service
+	dh_installsystemd --no-start onyz-driver-key.service
+	dh_installsystemd --no-start onyz-32bit-repair.service
+	dh_installsystemd --no-start onyz-nvidia-kernel-check.service
+	dh_installsystemd onyz-nvidia-uvm.service
+	dh_installsystemd --no-start onyz-driver-check.service
+	dh_installsystemd --no-start onyz-charge-limit.service
+	dh_installsystemd onyz-driver-check.timer
+	dh_installsystemd onyz-language.path
+	dh_installsystemd onyz-language-packs.timer
+	dh_installsystemd --no-start --no-stop-on-upgrade onyz-auto-update.service onyz-active-hours.service onyz-update-restart.service onyz-away-update.service
+	dh_installsystemd onyz-auto-update.timer onyz-active-hours.timer onyz-update-restart.timer
+	dh_installsystemd onyz-protection.service onyz-network.service onyz-usb-lock.service \
+		onyz-history.socket onyz-history@.service onyz-history.service onyz-history.timer \
+		onyz-devices.socket onyz-devices@.service
