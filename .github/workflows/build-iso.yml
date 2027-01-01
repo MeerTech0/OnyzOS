@@ -1,0 +1,51 @@
+name: Build Onyz OS ISO
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag"
+        required: true
+        default: "v1.0.0"
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/share/boost /usr/lib/jvm || true
+          sudo docker image prune -af || true
+          df -h
+      - name: Build ISO (builder container)
+        env:
+          ONYZ_ALL: "1"
+          ONYZ_REBUILDS_FROM: "https://deb.wildos.io"
+          ONYZ_CACHE: ${{ github.workspace }}/.cache
+          ONYZ_REBUILDS: ${{ github.workspace }}/.rebuilds
+          ONYZ_WORK: ${{ github.workspace }}/.work
+          ONYZ_BUILD_MEMORY: "10g"
+        run: ./build-iso.sh 2>&1 | tee build.log
+      - name: Publish GitHub release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          ver="${TAG#v}"
+          notes="Onyz OS $ver — live ISO for PC (amd64), KDE desktop, installable.
+          Boot from USB (Rufus/Ventoy). Secure Boot supported via signed shim.
+          Verify: sha256sum -c onyz-$ver-amd64.iso.sha256
+          Based on Wild OS (GPL-3.0) by wildorigins, rebranded by MeerTech0 / Onyz Studio."
+          gh release create "$TAG" --title "Onyz OS $ver" --notes "$notes" out/onyz-$ver-amd64.iso out/onyz-$ver-amd64.iso.sha256 || gh release upload "$TAG" out/onyz-$ver-amd64.iso out/onyz-$ver-amd64.iso.sha256 --clobber
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          retention-days: 7
