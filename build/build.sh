@@ -1146,6 +1146,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
 # gets the licence theirs lacks. Cached like Lotus.
 (
     cd "$WORK"
+    package=rclone
     read -r tag url sum < <(grep -v '^#' "$SRC/build/patches/rclone/source")
     version=${tag#v}
     stamp=$(cat "$SRC"/build/patches/rclone/* | sha256sum | cut -c1-12)
