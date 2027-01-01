@@ -331,7 +331,7 @@ else
         name=$(basename "$pkg")
         built+=("$name")
         (cd "$pkg" && DEB_BUILD_OPTIONS="parallel=$threads" dpkg-buildpackage -us -uc -b -d -tc >"$WORK/build-$name.log" 2>&1 \
-            || { echo "ERROR: $name failed to build:" >&2; tail -40 "$WORK/build-$name.log" >&2; exit 1; }) &
+            || { echo "ERROR: $name failed to build:" >&2; tail -n 200 "$WORK/build-$name.log" >&2; exit 1; }) &
         running=$((running + 1))
     done
     while [ "$running" -gt 0 ]; do

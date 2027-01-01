@@ -269,7 +269,7 @@ when did it last back up
 reset this pc
 restore point
 roll back the whole system
-reinstall wild os
+reinstall onyz os
 boot into safe mode
 advanced start up options
 put the computer back how it was last tuesday
@@ -294,7 +294,7 @@ change boot order
 boot menu
 grub default
 it always starts the wrong system
-set wild os as the default
+set onyz os as the default
 boot from a usb stick
 dual boot choice
 startup disk like on mac
@@ -575,7 +575,7 @@ rename this computer
 change the computer name
 which processor have i got
 how much ram is installed
-what version of wild os am i on
+what version of onyz os am i on
 system information
 about this mac
 what graphics card is in here
@@ -1524,7 +1524,7 @@ firewall off an installed windows program
 block one windows app from the internet
 
 [page:windowsmode]
-real windows inside wild os
+real windows inside onyz os
 windows virtual machine
 use microsoft word and excel properly
 activate windows with a product key
@@ -1648,7 +1648,7 @@ gamer options
 all the game settings
 gaming page
 make games run better
-playing games on wild os
+playing games on onyz os
 where is game mode in settings
 xbox settings area
 options for gamers
@@ -1753,7 +1753,7 @@ can't change the time
 
 [page:language]
 change the language
-wild os is in the wrong language
+onyz os is in the wrong language
 menus in french
 switch from american to british english
 set my region
@@ -1776,7 +1776,7 @@ i changed the language but the menus are still english
 date format stays british
 language only changed in some apps
 use american date and units
-is wild os available in my language
+is onyz os available in my language
 
 [page:formatsadvanced]
 use metric units
@@ -2231,7 +2231,7 @@ let someone log in remotely
 remote desktop sign in
 access my home pc while out
 change rdp password
-mstsc to wild os
+mstsc to onyz os
 which account can connect remotely
 certificate warning when connecting to my pc
 screen sharing login
@@ -2364,7 +2364,7 @@ new features
 what's different since i updated
 whats been fixed lately
 a new setting appeared where do i read about it
-latest changes to wild os
+latest changes to onyz os
 build notes
 did the update fix my bug
 highlights of the newest version
@@ -2377,15 +2377,15 @@ new options this month
 whats new
 
 [getting-started/make-a-usb-stick]
-how do i put wild os on a memory stick
+how do i put onyz os on a memory stick
 make an install usb
 what size flash drive do i need
 create a bootable usb
 i want to install this from a pen drive
 will it wipe my usb stick
 how to make installation media
-like the windows media creation tool but for wild os
-get wild os onto a thumb drive
+like the windows media creation tool but for onyz os
+get onyz os onto a thumb drive
 is 8gb enough for the installer
 make a boot disk
 prepare a stick for installing
@@ -2399,7 +2399,7 @@ do i need a blank usb
 turn a flash drive into an installer
 
 [getting-started/make-a-usb-stick#1-download]
-where do i download wild os
+where do i download onyz os
 get the iso file
 download link for the installer
 how big is the download
@@ -2408,7 +2408,7 @@ download the os image
 where are the checksum files
 sha256sums download
 signature file for the download
-get wild os for free download page
+get onyz os for free download page
 how many gb is the iso
 official download address
 i need the image file
@@ -2460,7 +2460,7 @@ etch the image
 boot selection settings in rufus
 i have the iso now what
 burn a disk image to flash drive
-rufus settings for wild os
+rufus settings for onyz os
 write usb from windows 10
 how do i flash it
 
@@ -2470,7 +2470,7 @@ beginner guide
 where do i start
 quick tour
 is it like windows 11
-new to wild os
+new to onyz os
 the basics
 how do i use this computer
 cheat sheet for windows users
@@ -2480,7 +2480,7 @@ i dont know anything about linux where is the manual
 overview of the desktop
 first day tips
 help my mum get to grips with it
-wild os guide in start menu
+onyz os guide in start menu
 read me first
 a simple introduction
 what is different from what im used to
@@ -2571,7 +2571,7 @@ how to use windows applications in brief
 installer from a website ends in .exe
 keep my programs from my old pc
 will this open windows apps
-windows stuff on wild os
+windows stuff on onyz os
 i need one program from windows
 
 [getting-started/quick-guide#updates]
@@ -2652,7 +2652,7 @@ is the stick faulty
 countdown on the boot screen
 first screen after booting the usb
 go straight to the installer
-what does try wild os mean on the menu
+what does try onyz os mean on the menu
 menu entries explained
 verify files on the installation stick
 advanced entry on the start menu
@@ -2750,7 +2750,7 @@ amd ryzen supported
 how powerful does the computer need to be
 will an old pc manage
 recommended memory and storage
-does my laptop work with wild os
+does my laptop work with onyz os
 is my hardware supported
 can i run it on an old pc
 
@@ -2784,7 +2784,7 @@ does windows mode need more memory
 do i need virtualisation turned on
 will windows mode work with home edition
 is my processor good enough for windows programs
-requirements for office inside wild os
+requirements for office inside onyz os
 specs for the windows virtual machine
 do i need windows 11 pro before installing
 vt-x needed
@@ -2809,7 +2809,7 @@ is arm supported
 install on mac mini
 does it work on apple computers
 m3 chip
-put wild os on my macbook pro
+put onyz os on my macbook pro
 2015 macbook
 apple laptop compatibility
 m4 mac
@@ -2846,7 +2846,7 @@ evaluate it on this machine
 install from the live desktop
 i am in the trial and want to install it now
 where is the install icon
-install wild os shortcut on the desktop
+install onyz os shortcut on the desktop
 can i keep browsing while it installs
 liked the demo how do i keep it
 go from trying to installing
@@ -2865,12 +2865,12 @@ multitask while the os installs
 tell you about my laptop model problem in trial
 
 [getting-started/what-is-onyz-os]
-what is wild os
+what is onyz os
 is this linux
 what is this operating system
 explain what im using
 is it just debian with a skin
-who is wild os for
+who is onyz os for
 alternative to windows that respects privacy
 about this os
 do i need to know linux
@@ -2880,7 +2880,7 @@ how is it built
 what is it based on
 a secure desktop for normal people
 why would i switch to this
-tell me about wild os
+tell me about onyz os
 is it a distro
 hardened linux
 what are the layers it is made of
@@ -2888,14 +2888,14 @@ is this a version of windows
 
 [getting-started/what-is-onyz-os#what-it-costs]
 is it free
-how much does wild os cost
+how much does onyz os cost
 do i have to pay a subscription
 price
 is there a paid version
 licence fee
 will it stay free
 premium tier
-do i need to buy a key for wild os
+do i need to buy a key for onyz os
 whats the catch
 free trial then pay or free forever
 monthly charge
@@ -2920,7 +2920,7 @@ no ads please
 tracking
 is it going to show me promotions
 local account only
-does wild os collect usage statistics
+does onyz os collect usage statistics
 im sick of windows ads
 will it force a cloud login
 privacy promises
@@ -3126,7 +3126,7 @@ sync my account between computers
 login stuff
 users section in settings
 everything about signing in
-does wild os have an online profile
+does onyz os have an online profile
 
 [using/accounts-and-sign-in#your-info]
 change my profile picture
@@ -3513,7 +3513,7 @@ can i use the wallpaper on my website
 source of the desktop photos
 who made this background
 pexels
-unsplash photos in wild os
+unsplash photos in onyz os
 copyright of wallpapers
 name of the photographer of fog ridges
 attribution for backgrounds
@@ -3901,7 +3901,7 @@ list of calendar key combos
 fast way to create an event by keys
 
 [using/can-onyz-os]
-what can wild os do
+what can onyz os do
 is it possible to
 does it support
 can it do what windows does
@@ -3978,7 +3978,7 @@ which app for virtual machines
 
 [using/can-onyz-os#run-onyz-os-inside-a-virtual-machine]
 can i try it in virtualbox
-run wild os inside windows
+run onyz os inside windows
 install it in proxmox
 no internet in hyper-v
 guest additions
@@ -4146,7 +4146,7 @@ keep my files on the live usb
 persistent usb
 persistence
 save things in the trial
-carry wild os on a stick
+carry onyz os on a stick
 run it from usb all the time
 does the live version remember my settings
 portable install on usb
@@ -4158,7 +4158,7 @@ everything reset when i restarted the trial
 my files vanished after trying it
 does the trial save anything
 live usb with storage
-save my work while trying wild os
+save my work while trying onyz os
 
 [using/can-onyz-os#ask-for-something]
 is there a discord
@@ -5096,7 +5096,7 @@ shortcuts while using a windows program
 get out of full windows desktop
 ctrl alt enter
 ctrl alt break
-do wild os hotkeys work in windows apps
+do onyz os hotkeys work in windows apps
 stuck in full screen windows
 switch windows mode to full screen
 leave the windows desktop view
@@ -5106,11 +5106,11 @@ windows key inside windows program goes where
 exit fullscreen in windows mode
 remote desktop style full screen toggle
 my keys are not reaching the windows software
-toggle between windows desktop and wild
+toggle between windows desktop and onyz
 keyboard escape from windows mode
 windows mode hotkeys
 full screen windows shortcut
-how do i get back to wild os from windows
+how do i get back to onyz os from windows
 break key combo for windows
 
 [using/languages-and-typing#display-language]
@@ -5247,7 +5247,7 @@ phone companion
 
 [using/linked-devices#link-your-phone]
 get the android app
-wild os link app
+onyz os link app
 pair my android phone
 how do i connect my phone
 phone not showing when i try to link
@@ -5263,7 +5263,7 @@ steps to connect my phone
 qr code to pair my phone
 where do i get the phone app
 phone does not show up when linking
-install wild os link
+install onyz os link
 set up my phone with the pc
 
 [using/linked-devices#what-a-linked-phone-can-do]
@@ -5289,7 +5289,7 @@ share clipboard between two pcs
 send files to my other computer
 connect my laptop and desktop
 copy on one pc and paste on another
-pair two wild os computers
+pair two onyz os computers
 second pc on the same network
 move files between my computers
 airdrop between pcs
@@ -5903,7 +5903,7 @@ choose a similar driver as workaround
 where do i find the printer's ip
 printing fails every time
 cannot connect to printer
-the printer wont show in wild os
+the printer wont show in onyz os
 test page won't print but scanning works
 printer keeps pausing
 
@@ -6212,7 +6212,7 @@ look up how to do something without the web
 steps in the start menu
 is there an assistant like copilot
 cortana for questions
-ask wild os something
+ask onyz os something
 search box says ask how to do something
 why does start show steps on the right
 
@@ -6241,7 +6241,7 @@ files button in start
 [using/start#the-start-button]
 start button looks like squares
 change the start icon
-use the wild os logo on start
+use the onyz os logo on start
 where is the windows flag button
 different picture for the start button
 app grid icon
@@ -6543,7 +6543,7 @@ start icon choice in taskbar settings
 taskbar left button image
 alter the button that opens the menu
 choose start logo
-grid or wild logo
+grid or onyz logo
 button picture setting
 swap taskbar start graphic
 make the first icon the logo
@@ -6575,7 +6575,7 @@ stripe of colour at the top of the bar
 
 [using/the-desktop]
 new to this coming from windows
-basics of using wild os
+basics of using onyz os
 where is everything
 tour of the desktop
 getting started
@@ -6584,7 +6584,7 @@ what's on the screen
 overview for windows users
 beginner guide
 how is this different from windows 11
-first time on wild os
+first time on onyz os
 find my way around
 the main screen explained
 learn the interface
@@ -7147,7 +7147,7 @@ edge widgets
 vista style sidebar
 fan and heat info at the side
 calendar card for today's appointments
-built in wild widgets
+built in onyz widgets
 pick a city for the weather widget
 
 [using/widgets#widgets-on-the-desktop]
@@ -7317,7 +7317,7 @@ sort my windows automatically
 tidy all open windows at once
 alternative to snapping each one
 windows placed side by side by themselves
-let wild os organise the screen
+let onyz os organise the screen
 hands free window layout
 automatic instead of manual snapping
 line them all up for me
@@ -7366,7 +7366,7 @@ my game refuses to launch with an anti cheat error
 kicked from server for untrusted system
 get online games with cheat protection working
 settings gaming anti-cheat
-is anti cheat a wild os rule
+is anti cheat a onyz os rule
 will anticheat games work
 eac says my system is not supported
 fix anti cheat
@@ -7458,7 +7458,7 @@ local backup without any online service
 disaster protection for my files
 open backup
 copy of my whole home in case of fire
-does wild os do backups
+does onyz os do backups
 insure against losing everything
 replacement for acronis
 does it back up my files automatically
@@ -7704,7 +7704,7 @@ screenshot button inside report a problem
 add evidence to my bug report
 report a fault straight from the snipping tool
 feedback with picture
-attach image to an issue about wild os
+attach image to an issue about onyz os
 how to illustrate a problem report
 screenshot not kept on clipboard when reporting
 take a shot while filling in the report form
@@ -7728,7 +7728,7 @@ install cooler from the store
 cpu water cooling control program
 lcd on my cpu block stays on the logo
 manage my liquid cooling
-does wild os support my kraken
+does onyz os support my kraken
 icue or cam equivalent for nzxt
 cooler with screen support
 
@@ -7823,7 +7823,7 @@ diagnostic file for the cooler
 [apps/games]
 can i play games on this
 do windows games work
-gaming on wild os
+gaming on onyz os
 where are the gaming settings for someone who plays a lot
 is linux any good for games
 do i need windows mode for gaming
@@ -7869,7 +7869,7 @@ steam from the website won't install
 game mods dont load
 hdr not working in windows games
 missing visual c++ runtime in a game
-what is wild os proton
+what is onyz os proton
 better proton version
 install the custom proton
 use it for every windows game
@@ -7892,7 +7892,7 @@ play games from my windows drive
 dual boot do i have to download games again
 use my steam library on the ntfs disk
 my saves are on the windows partition
-share games between windows and wild os
+share games between windows and onyz os
 use for games beside the drive
 steam doesnt see my d drive games
 avoid redownloading 100gb game
@@ -7970,7 +7970,7 @@ roblox keeps not opening
 install sober
 turn 32 bit off and on again for sober
 is roblox supported
-roblox on wild os
+roblox on onyz os
 play blox fruits
 children roblox account computer
 where is roblox
@@ -8068,7 +8068,7 @@ driver for a very old quadro
 i already installed the debian nvidia driver
 switch from debian nvidia to nvidias own build
 it says i have the debian driver
-will wild os change my existing driver
+will onyz os change my existing driver
 nvidia-driver package installed with apt
 message telling me about a newer nvidia build
 keep the driver i already have
@@ -8120,7 +8120,7 @@ i missed the blue screen
 nvidia not loading with secure boot
 press any key to perform mok
 trust the driver signing key
-blue menu before wild os starts
+blue menu before onyz os starts
 mokutil password
 driver installed but still on open driver secure boot
 continue yes type password reboot
@@ -8179,7 +8179,7 @@ where is the help app
 open help
 user manual
 is there a manual for this
-instructions for wild os
+instructions for onyz os
 read the guides offline
 help without internet
 what does f1 do
@@ -8287,7 +8287,7 @@ what replaces notepad and paint here
 bundled applications
 is there a media player included
 do i need to download anything to get started
-which programs does wild os make
+which programs does onyz os make
 is there bloatware
 whats on the computer after install
 what comes installed
@@ -8307,7 +8307,7 @@ how to uninstall the bundled office
 i deleted the calculator
 remove debloat
 can the store be uninstalled
-bring back a wild os app
+bring back a onyz os app
 put write back
 get rid of stock apps
 where is reinstall
@@ -8840,7 +8840,7 @@ dismiss the 32 bit question
 the question came up then stopped coming up
 app fails silently
 5 minutes before it asks again
-wild os says it cant run this until restart
+onyz os says it cant run this until restart
 should i press turn on in that window
 warning when opening an old program
 
@@ -9260,7 +9260,7 @@ what do i see while it downloads
 [apps/the-store#flathub-or-debian]
 two versions of the same app which one
 flatpak or deb
-sandboxed version or wild os version
+sandboxed version or onyz os version
 what is flathub
 i want the newest release
 why is the app an old version
@@ -9332,25 +9332,25 @@ does removing an app remove its data
 reinstall an app and keep my stuff
 
 [apps/the-store#onyz-oss-own-apps]
-where is the wild os section
+where is the onyz os section
 reinstall slides from the store
-apps made by wild os
+apps made by onyz os
 get button for cooler
-optional wild os apps
+optional onyz os apps
 apps that only matter on some pcs
 your own programs in the store
-install a wild os app i dont have yet
+install a onyz os app i dont have yet
 first party apps
 reinstall all beside the title
 add back tables
 which store apps are yours
-list of wild os software
+list of onyz os software
 the makers own applications
 write and pdf in the store
-extra tools from wild os
+extra tools from onyz os
 installed app list shows mail removed
 where do i get the pdf app again
-official wild os utilities
+official onyz os utilities
 section with your apps
 where is the games launcher
 
@@ -9364,7 +9364,7 @@ sideload a package
 chrome .deb
 dpkg -i with a window
 app from a companys download page for linux
-the file says it isnt from wild os
+the file says it isnt from onyz os
 double click a debian package
 will a downloaded package get updates
 install google chrome
@@ -9744,8 +9744,8 @@ acrobat print dialog is empty
 add printer for windows mode
 print from a windows program
 printers switch in windows mode
-is wild os driver used for windows printing
-label shows in wild os but not in windows app
+is onyz os driver used for windows printing
+label shows in onyz os but not in windows app
 turn off printing for the vm
 quickbooks print invoices
 printer appears twice in windows
@@ -9879,7 +9879,7 @@ maximum ram for windows
 slider for windows memory
 why cant i go above 32gb
 reduce windows memory
-does unused memory come back to wild os
+does unused memory come back to onyz os
 windows restarted after i changed memory
 allocate more to the virtual machine
 low memory warning in windows app
@@ -10064,7 +10064,7 @@ assign graphics card in settings
 stop windows using the built in graphics
 which option do i choose for my gpu
 graphics choice during windows setup
-switch the card back to wild os
+switch the card back to onyz os
 only spare cards are shown
 set what windows draws with
 
@@ -10073,7 +10073,7 @@ share my intel graphics with windows
 sr-iov
 split the integrated gpu
 igpu slice
-can windows and wild os use intel graphics at once
+can windows and onyz os use intel graphics at once
 settings says my graphics cant make slices
 iris xe in windows mode
 intel uhd for the vm
@@ -10098,11 +10098,11 @@ card is not offered to windows
 desktop with two gpus use one for the vm
 full speed graphics in windows mode
 monitor plugged into the card stops it being offered
-use igpu for wild os and dgpu for windows
+use igpu for onyz os and dgpu for windows
 exclusive gpu for the virtual machine
 fastest option for 3d in windows
 spare graphics card
-wild os loses the card while windows has it
+onyz os loses the card while windows has it
 requirements for giving away a graphics card
 move my screen to the motherboard port for passthrough
 amd card to windows
@@ -10212,7 +10212,7 @@ open a windows application basics
 are windows programs listed with other apps
 small windows label what is it
 5 seconds to open from saved
-start excel on wild os
+start excel on onyz os
 download installer and double click
 opening programs from the windows side
 about a second when paused
@@ -10236,7 +10236,7 @@ are my files copied into windows
 pictures from a windows app end up where
 save as dialog shows one drive
 find my windows app saves in files
-do i need to move files between windows and wild os
+do i need to move files between windows and onyz os
 open a file from windows software on my desktop
 where is c users documents now
 downloads visible in windows apps
@@ -10249,11 +10249,11 @@ folders windows apps can see short
 [windows-mode/guide#keyboard-shortcuts]
 shortcuts while in a windows app
 does alt tab work with windows programs
-copy and paste between excel and wild os
+copy and paste between excel and onyz os
 windows key inside word
 ctrl c ctrl v across both
 f11 full screen in edge
-which keys go to windows and which to wild os
+which keys go to windows and which to onyz os
 hotkeys in windows mode
 can i paste from my browser into a windows program
 do office shortcuts still work
@@ -10469,7 +10469,7 @@ what already works in the beta
 [windows-mode/set-up]
 set up windows mode
 how do i enable windows apps
-install windows inside wild os
+install windows inside onyz os
 how long does setup take
 can i use the pc while windows installs
 get office running here
@@ -10492,7 +10492,7 @@ initial windows setup
 windows mode says my pc is not ready
 virtualisation is switched off
 setup check failed
-running wild os in virtualbox can i use windows mode
+running onyz os in virtualbox can i use windows mode
 enable vt-x in bios
 what does the pc check look for
 not enough disk space for windows mode
@@ -10507,7 +10507,7 @@ checker says too little memory
 is my cpu ok according to setup
 cant get past the first step of windows setup
 svm mode in firmware for windows apps
-installed wild os in a vm
+installed onyz os in a vm
 pre flight check
 does windows mode work with 8gb of ram
 is my pc strong enough for windows mode
@@ -10592,7 +10592,7 @@ is this wine
 do i need dual boot
 virtual machine for windows apps
 explain windows mode
-run windows 11 inside wild os
+run windows 11 inside onyz os
 seamless windows applications
 like parallels on mac
 does it imitate windows
@@ -10614,7 +10614,7 @@ why did it send me to the store for zoom
 installer offers linux version of slack
 game with kernel anti cheat installer rejected
 which programs go into windows mode and which dont
-wild os checks what the installer is
+onyz os checks what the installer is
 it wont install my game in windows mode
 why is it not using windows for this app
 native version preferred
@@ -10655,7 +10655,7 @@ will my fans run because of windows mode
 [windows-mode/what-is-windows-mode#sealed-off]
 can windows see my files
 is windows isolated from my computer
-can a windows virus infect wild os
+can a windows virus infect onyz os
 does windows mode see my home network
 sandbox for windows
 what can the virtual windows access
@@ -10687,7 +10687,7 @@ prerequisites
 2 core laptop will it cope
 disk space for windows and microsoft 365
 what must i have before turning on windows mode
-do you ship windows with wild os
+do you ship windows with onyz os
 where is windows downloaded from
 minimum for running the vm
 will 26gb be enough
@@ -10699,7 +10699,7 @@ cost of windows for this feature
 [windows-mode/windows-licence]
 windows licence
 do i need a licence for windows mode
-is a licence needed for wild os itself
+is a licence needed for onyz os itself
 microsoft licensing here
 which windows edition do i need
 windows activation
@@ -10857,7 +10857,7 @@ i have no product key just my microsoft account
 files in windows mode
 where are files kept when using windows apps
 do windows programs save to my real folders
-how do documents work between windows and wild os
+how do documents work between windows and onyz os
 is there a separate windows disk with my stuff
 file sharing with windows mode
 can i open my windows app work in other apps
@@ -10867,7 +10867,7 @@ working with the same file on both sides
 my files and windows programs
 what windows can and cant see file wise
 where is my data when i use excel here
-do files stay on wild os
+do files stay on onyz os
 access to my stuff from windows software
 saving from a windows app explained
 file access for the vm
@@ -11191,7 +11191,7 @@ stop all apps hearing me from the taskbar light
 why is this app not in the permissions list
 are built in apps sandboxed
 debian apps permissions
-can i restrict apps that came with wild os
+can i restrict apps that came with onyz os
 apt installed program has full access
 missing app in app permissions
 do deb packages run in a sandbox
@@ -11219,7 +11219,7 @@ what folders can windows apps reach
 is windows mode sandboxed
 stop a windows program reading my photos
 windows app not listed in permissions
-how separate is windows from wild os
+how separate is windows from onyz os
 malware in windows mode
 only share certain folders with windows
 does word in windows mode have access to everything
@@ -11369,10 +11369,10 @@ get the dell xps scanner going
 reader still holds a key from windows hello
 i used fingerprint in windows and now it wont work here
 windows hello broke my reader
-dual boot dell fingerprint doesnt work in wild os
+dual boot dell fingerprint doesnt work in onyz os
 how to copy the reader key from windows
 cant use goodix after windows
-fingerprint worked in windows not wild os on xps
+fingerprint worked in windows not onyz os on xps
 the sensor is paired with windows
 reset the fingerprint reader key
 goodix psk
@@ -11382,7 +11382,7 @@ dell reader locked to windows
 had windows before now scanner refused
 encrypted link key problem fingerprint
 do i need to go back into windows for the reader
-wild os cant talk to my fingerprint reader because of windows
+onyz os cant talk to my fingerprint reader because of windows
 windows stole my fingerprint sensor
 remove hello so linux can use the reader
 bring the dell reader key over
@@ -11423,7 +11423,7 @@ fingerprint reader
 finger scanner
 unlock computer with finger
 sign in without typing
-does wild os do fingerprints
+does onyz os do fingerprints
 fingerprnt
 quicker way to get in than a password
 use thumb to approve installs
@@ -11501,7 +11501,7 @@ fingerprint stopped being accepted until i type password
 fingerprint reader not working
 my finger scanner isnt detected
 no fingerprint option in settings
-this pcs fingerprint reader doesnt work with wild os yet
+this pcs fingerprint reader doesnt work with onyz os yet
 is my sensor supported
 reader worked in windows but nothing here
 no driver for finger sensor
@@ -11620,7 +11620,7 @@ cant find my printer on the network
 my speakers and tv dont show up
 other computers cant see this one
 enable file sharing
-rdp into wild os
+rdp into onyz os
 switch on smb shares through firewall
 let my other laptop see my files
 remote into my desktop from work
@@ -11705,9 +11705,9 @@ pause the firewall for a minute
 
 [security/how-onyz-os-protects-you]
 do i need antivirus
-how secure is wild os
+how secure is onyz os
 what security comes built in
-is wild os safe
+is onyz os safe
 where is windows security
 do i have to set anything up to be protected
 virus protection
@@ -11749,7 +11749,7 @@ windows security app green tick equivalent
 
 [security/how-onyz-os-protects-you#asking-before-changes]
 why does it keep asking for my password
-wild os security box popped up
+onyz os security box popped up
 uac equivalent
 allow this app to make changes to this computer
 run as administrator
@@ -11763,7 +11763,7 @@ who can install software here
 password needed to change settings
 yes no box before installing
 normal user cant change system settings
-prompt says app is not part of wild os
+prompt says app is not part of onyz os
 sudo popup window
 should i type my password into this box
 how long does it remember my admin password
@@ -11793,7 +11793,7 @@ make it harder for attackers
 
 [security/how-onyz-os-protects-you#honest-limits]
 can i still get a virus
-does wild os make me anonymous
+does onyz os make me anonymous
 is it unhackable
 what can it not protect me from
 am i hidden online
@@ -11950,7 +11950,7 @@ remove a proxy i added
 http proxy for the whole system
 
 [security/privacy]
-does wild os collect my data
+does onyz os collect my data
 telemetry
 turn off data collection
 what does it phone home about
@@ -11980,7 +11980,7 @@ list of things you dont gather
 is there an advertising id
 do you track how long i use programs
 can you read my messages
-does wild os know where i am
+does onyz os know where i am
 do you keep my name
 screen time sent to you
 what is never collected
@@ -12060,11 +12060,11 @@ default off privacy features
 is there a location service at all
 
 [security/privacy#dont-take-our-word-for-it]
-is wild os open source
+is onyz os open source
 where is the source code
 can i check the code myself
 how do i know youre not lying about privacy
-github page for wild os
+github page for onyz os
 has anyone audited it
 proof there is no spyware
 view the source
@@ -12204,11 +12204,11 @@ generate another emergency code
 regenerate recovery key
 recovery code photo leaked
 threw away the paper with the long code
-can wild os show me the key again
+can onyz os show me the key again
 revoke old recovery key
 test the recovery key
 thirty letters and numbers code
-bitlocker recovery key where is it in wild os
+bitlocker recovery key where is it in onyz os
 rotate disk recovery key
 missing my spare key for the disk
 change the recovery key after selling my usb stick with it
@@ -12267,7 +12267,7 @@ restart into firmware to enable it
 signed start up files
 enable uefi secure boot
 keylogger installed on my boot partition
-does wild os work with secure boot
+does onyz os work with secure boot
 cant hibernate anymore
 secure boot switch is greyed out
 stop someone modifying the startup to steal password
@@ -12525,7 +12525,7 @@ stop strict asking about plugged in usb
 how do updates work
 does it update itself
 explain the update system
-keeping wild os up to date
+keeping onyz os up to date
 will updates interrupt me
 background updating
 do i need to manually patch
@@ -12620,7 +12620,7 @@ what's new in this version
 release notes
 install now
 recently installed updates
-which version of wild os am i on
+which version of onyz os am i on
 changelog
 list of pending updates
 go back button on updates
@@ -12738,7 +12738,7 @@ beta problem report
 contribute by testing
 new build broke my sound should i report it
 mention the channel in a bug report
-help improve wild os
+help improve onyz os
 volunteer to try new things and report
 what details to give about an update bug
 found a glitch in the preview version
@@ -12798,7 +12798,7 @@ deb file wont install
 double clicked a downloaded package and it failed
 signature didnt match
 flatpakref error
-needs a part wild os cant find on flathub
+needs a part onyz os cant find on flathub
 package installer isnt running
 install a .deb from a website fails
 downloaded flatpak file error
@@ -12808,7 +12808,7 @@ the makers download wont open in the store
 missing dependency installing a file
 sideload error
 chrome deb install problem
-part of wild os that installs packages
+part of onyz os that installs packages
 nothing was installed from the file
 corrupt app download
 restart needed to install a package
@@ -12845,7 +12845,7 @@ stuck at the first password screen
 wont let me past the disk prompt
 encryption password rejected
 dots pulse then shake
-locked out before wild os loads
+locked out before onyz os loads
 startup password keeps coming back
 cant decrypt my drive
 pc asks for password again and again when turned on
@@ -12940,7 +12940,7 @@ crack my own encrypted drive
 can you recover my files if im locked out
 start again after forgetting everything
 reinstall because i cant unlock
-will windows still boot if i cant unlock wild os
+will windows still boot if i cant unlock onyz os
 erase and reuse a locked computer
 bought a used pc with unknown disk password
 master key for locked disk
@@ -12968,7 +12968,7 @@ since updating things are broken
 restore previous system
 undo driver install
 time machine for the system
-get the old version of wild os back
+get the old version of onyz os back
 rewind the computer after a bad install
 black screen after an update how do i go back
 
@@ -12992,7 +12992,7 @@ restore while pc still works fine to boot
 menu path for restoring system
 where do restore points show so i can use one
 go back and restart confirm
-undo last wild os update button
+undo last onyz os update button
 
 [troubleshooting/go-back-to-an-earlier-version#what-goes-back]
 will going back remove apps i installed
@@ -13124,7 +13124,7 @@ see the old system before deciding
 boot a snapshot
 read only trial of an earlier version
 is the problem the update find out safely
-start wild os as it was before
+start onyz os as it was before
 
 [troubleshooting/go-back-to-an-earlier-version#if-onyz-os-wont-start]
 update broke it and now it wont even start how to go back
@@ -13222,7 +13222,7 @@ copy the error text
 report a problem from an event
 is this warning serious
 do i need to do anything about this entry
-what did wild os do about it
+what did onyz os do about it
 details button in history
 get the raw log for a crash
 send this specific error
@@ -13283,8 +13283,8 @@ data retention for system events
 [troubleshooting/installer-problems#i-cant-choose-to-keep-windows]
 installer wont let me keep windows
 keep windows option greyed out
-only offers to erase everything when installing wild os
-bitlocker blocking the wild os install
+only offers to erase everything when installing onyz os
+bitlocker blocking the onyz os install
 fast startup warning in installer
 cant dual boot option missing
 check again button in installer
@@ -13297,18 +13297,18 @@ show me how button in the installer
 windows partition cant be shrunk by installer
 hibernated windows stops install
 installer says fix it in windows
-wild os setup wont offer alongside
-the add wild os choice is unavailable
+onyz os setup wont offer alongside
+the add onyz os choice is unavailable
 how to enable keep windows while installing
 i fixed it in windows but installer still refuses dual boot
 
 [troubleshooting/installer-problems#onyz-os-cannot-be-installed-on-this-computer]
-wild os cannot be installed on this computer
+onyz os cannot be installed on this computer
 installer says my pc isnt compatible
-disk too small to install wild os
+disk too small to install onyz os
 needs 40 gb
 installer refuses to continue on this machine
-can i put wild os on a 32gb laptop
+can i put onyz os on a 32gb laptop
 minimum disk size for installing
 installation blocked whats missing
 cant install on this netbook
@@ -13316,46 +13316,46 @@ installer rejects my drive
 choose another disk to install to
 not enough room on the drive for the os install
 system requirements not met installer
-emmc too small for wild os
+emmc too small for onyz os
 install button unavailable requirements
 my old computer wont accept the installation
 what hardware do i lack to install
 error on this pc step cannot install
-small ssd installing wild os
+small ssd installing onyz os
 installer says no
 
 [troubleshooting/installer-problems#onyz-os-is-already-installed-on-this-disk]
-wild os is already installed on this disk
-reinstall over existing wild os
+onyz os is already installed on this disk
+reinstall over existing onyz os
 installing again will it erase my files
 installer found a previous install
-install fresh over the old wild os
+install fresh over the old onyz os
 upgrade using the usb stick keep files
-repair install of wild os
+repair install of onyz os
 second time installing on same drive
 overwrite old installation
-installer warns about earlier wild os
+installer warns about earlier onyz os
 will reinstalling lose everything
 boot stick to fix broken system without wiping
 installer sees my old copy
 reinstall without losing documents
 should i install again or reset
-already got wild os and running setup again
-replace my existing wild os
+already got onyz os and running setup again
+replace my existing onyz os
 usb installer on a machine that has it
 in place reinstall
 installing on top of itself
 
 [troubleshooting/installer-problems#running-on-battery]
 installer says running on battery
-do i need the charger plugged in to install wild os
+do i need the charger plugged in to install onyz os
 battery died during installation
 installer complains about power
 install on laptop without mains
 plug the computer in warning while installing
 will install fail if battery runs out
 is half battery enough to install the os
-power cut in the middle of installing wild os
+power cut in the middle of installing onyz os
 laptop switched off halfway through setup
 installer wants ac adapter
 lost charger can i still install
@@ -13370,7 +13370,7 @@ power requirement for installation
 
 [troubleshooting/installer-problems#the-install-did-not-finish]
 the install did not finish
-wild os installation failed partway
+onyz os installation failed partway
 installer crashed at a percentage
 where is installation.log
 error during installing the operating system
@@ -13386,7 +13386,7 @@ installation error message at the end
 failed while copying the system to disk
 logs disappear when live usb shuts down
 save installer log before restarting
-my wild os install broke
+my onyz os install broke
 retry a failed installation
 report installer failure
 install stuck on drivers
@@ -13503,7 +13503,7 @@ my driver choice didnt stick
 nothing changed after choosing nvidia
 
 [troubleshooting/previous-kernel]
-wild os wont start after an update
+onyz os wont start after an update
 stopped booting since updates
 updated overnight and now it wont turn on properly
 new linux version broke my pc
@@ -13522,7 +13522,7 @@ fallback kernel
 can a linux update stop it booting
 safety net for bad updates
 two versions of linux installed
-windows update boot loop but on wild os
+windows update boot loop but on onyz os
 
 [troubleshooting/previous-kernel#onyz-os-falls-back-by-itself]
 it started with an older linux on its own
@@ -13549,7 +13549,7 @@ returns to last working version
 [troubleshooting/previous-kernel#start-the-previous-version-yourself]
 boot the old kernel manually
 how to get the start up menu to pick previous version
-wild os previous version entry
+onyz os previous version entry
 tap esc at boot for older linux
 choose old kernel from grub
 new update causes wifi bug boot the older one
@@ -13607,7 +13607,7 @@ is there customer support
 log a fault
 reporting tool
 send an error report
-tell wild os about a glitch
+tell onyz os about a glitch
 raise a ticket
 where to report crashes
 privacy of bug reports
@@ -13641,7 +13641,7 @@ what should i write in the bug report
 add a screenshot to my report
 describe the problem form
 pick when it happened
-which part of wild os to choose
+which part of onyz os to choose
 attach a picture of the error
 can i make it happen again question
 how to describe a fault well
@@ -13741,7 +13741,7 @@ cve reporting
 secretly report a flaw
 bug bounty
 privately contact about a security issue
-hacker found weakness in wild os
+hacker found weakness in onyz os
 report data leak in the system
 safe way to disclose
 serious security flaw what do i do
@@ -13772,7 +13772,7 @@ submit a windows app problem
 report a problem when the pc wont boot
 save a report to usb from recovery
 cant open the app because it doesnt start
-how to tell you my computer no longer turns on into wild os
+how to tell you my computer no longer turns on into onyz os
 get logs off a broken system
 report from another device
 file an issue from my phone
@@ -13817,7 +13817,7 @@ reset this pc
 factory reset
 put the computer back to how it was when new
 start fresh without reinstalling
-reset wild os
+reset onyz os
 wipe and restore to default
 my system is a mess want a clean slate
 restore factory settings
@@ -13890,7 +13890,7 @@ clear the machine completely
 format before ebay
 how to destroy my files before disposal
 reset for a new owner
-wipe the disk and set up wild os
+wipe the disk and set up onyz os
 i understand my files will be deleted
 total factory wipe
 returning a work laptop clean it
@@ -13903,7 +13903,7 @@ remove my personal info before trade in
 [troubleshooting/reset-onyz-os#the-copy-of-onyz-os-on-your-pc]
 do i need a usb stick to reset
 can i reset without internet
-where does reset get wild os from
+where does reset get onyz os from
 what is the 2 gb copy on my disk
 is there a recovery partition
 will reset give me an old version
@@ -14053,7 +14053,7 @@ shutdown used to take seconds
 why is my pc not shutting down
 reboot freezes
 switching off is painfully slow
-stuck on the wild os logo when shutting down
+stuck on the onyz os logo when shutting down
 restart takes five minutes
 
 [troubleshooting/shut-down-takes-long#an-app-asks-to-save]
@@ -14365,7 +14365,7 @@ show the start up menu
 pc goes straight past everything
 key to interrupt boot
 tap escape on startup
-f12 or esc for wild os menu
+f12 or esc for onyz os menu
 cant catch the menu too fast
 access the bootloader
 which button during logo
@@ -14373,7 +14373,7 @@ open startup options with keyboard
 hidden menu at power on
 uefi laptop how to see boot choices
 missed the window to press the key
-get into the menu before wild os loads
+get into the menu before onyz os loads
 
 [troubleshooting/start-up-recovery#the-choices]
 what should i pick on the recovery screen
@@ -14410,7 +14410,7 @@ fix start up files after windows overwrote them
 sfc scannow equivalent
 start with basic graphics without nvidia
 command line in recovery
-windows removed the wild os boot entry
+windows removed the onyz os boot entry
 disk repair when it wont boot
 how to start in safemode
 choose an earlier version list
@@ -14487,7 +14487,7 @@ safe for personal data after startup rollback
 
 [troubleshooting/usb-stick-wont-start#the-stick-doesnt-appear-in-the-boot-menu]
 usb stick not showing in boot menu
-cant boot from the wild os usb
+cant boot from the onyz os usb
 pc ignores the usb and starts windows
 rufus dd image mode
 boot menu key for my laptop
@@ -14511,7 +14511,7 @@ install media missing from list
 secure boot blocks the usb
 stick isnt trusted
 security violation when booting installer
-surface wont boot the wild os stick
+surface wont boot the onyz os stick
 lenovo rejects the install usb
 allow microsoft third party uefi ca
 do i need to turn secure boot off to install
@@ -14522,9 +14522,9 @@ secure boot violation red box
 verification failed on the live usb
 bios refuses the installer drive
 thinkpad wont start the stick security
-disable secure boot for installing wild os
+disable secure boot for installing onyz os
 boot image did not authenticate
-is the wild os stick signed
+is the onyz os stick signed
 locked bootloader on new laptop installer
 selected boot device failed secure check
 usb refused at startup by security
@@ -14535,7 +14535,7 @@ live usb shows garbled picture
 try with safe graphics
 install with safe graphics
 installer screen is scrambled
-no display after choosing try wild os
+no display after choosing try onyz os
 weird lines on screen from the install stick
 usb starts then screen goes blank
 nvidia laptop black on installer
@@ -14549,7 +14549,7 @@ flickering mess from usb boot
 new graphics card installer black
 nomodeset for the live system
 screen dies when starting setup from stick
-distorted display trying wild os
+distorted display trying onyz os
 
 [troubleshooting/usb-stick-wont-start#it-stops-partway-through-starting]
 usb boot freezes halfway
@@ -14571,15 +14571,15 @@ progress stops while starting from the stick
 installer hangs forever before opening
 how to see what the live usb is doing
 medium check
-wild os usb gets stuck
+onyz os usb gets stuck
 
 [troubleshooting/usb-stick-wont-start#the-pc-switches-off-at-the-onyz-os-logo]
-pc turns off at the wild os logo from usb
+pc turns off at the onyz os logo from usb
 laptop powers down while booting the installer
 shuts off suddenly starting the live stick
 dies at the logo during setup boot
 battery nearly empty and usb boot cuts out
-computer switches itself off when trying wild os
+computer switches itself off when trying onyz os
 logo then dead from the install stick
 plug in the charger to boot the usb
 no error just powers off booting installer
@@ -14753,7 +14753,7 @@ virtual windows failing
 windows mode wont start
 fix windows mode
 what does this windows mode message mean
-windows inside wild os crashed
+windows inside onyz os crashed
 win mode problems
 the built in windows gives errors
 windows mode troubleshooting
@@ -14964,7 +14964,7 @@ installer can't find the network desktop
 windows mode is very slow
 windows apps are laggy
 windows inside virtualbox crawling
-running wild os in a vm and windows takes hours
+running onyz os in a vm and windows takes hours
 nested virtualisation slow
 windows programs sluggish on 8gb
 typing delay in windows apps
@@ -15010,7 +15010,7 @@ remove windows mode
 delete windows and start over
 reset just the windows part
 windows inside is messed up wipe it
-uninstall windows from wild os settings
+uninstall windows from onyz os settings
 repair option for windows mode
 restore point for windows vm
 get space back from windows mode
@@ -15028,61 +15028,61 @@ get rid of the windows vm
 
 [install/alongside-windows]
 dual boot with windows
-install wild os next to windows
-keep windows and add wild os
+install onyz os next to windows
+keep windows and add onyz os
 can i have both operating systems
 install without deleting windows
-try wild os but keep my windows 11
+try onyz os but keep my windows 11
 two systems on one laptop
 dualboot
-boot camp style setup for wild os
-share the drive between windows and wild os
-will installing wild os wipe windows
+boot camp style setup for onyz os
+share the drive between windows and onyz os
+will installing onyz os wipe windows
 side by side install
 i still need windows sometimes can i install too
-put wild os on a pc that has windows on it
+put onyz os on a pc that has windows on it
 do i need to remove windows first
-install wild os as a second os
+install onyz os as a second os
 keep windows 10 and switch between them
-partition for wild os beside windows
+partition for onyz os beside windows
 should i dual boot or use windows mode
 install alongside
 add this to a windows pc and keep everything on it
 
 [install/alongside-windows#get-windows-ready]
-prepare windows before installing wild os
+prepare windows before installing onyz os
 turn off bitlocker before dual boot
 disable fast startup before installing
 what to do in windows first for dual boot
 suspend drive encryption to shrink windows
-check windows settings before adding wild os
+check windows settings before adding onyz os
 find my bitlocker recovery key before install
 amber marks about windows during install
 get my pc ready for a second system
 hibernation must be off before installing
-steps inside windows before the wild os stick
+steps inside windows before the onyz os stick
 installer says bitlocker is on what do i do
 restart back into the installer after fixing windows
-windows drive locked cant resize for wild os
+windows drive locked cant resize for onyz os
 backup and prep windows for dual boot
 powercfg fast boot off for install
 device encryption on windows home before dual boot
 pre install checklist for keeping windows
 windows changes needed before shrinking
-shut down windows properly before installing wild os
+shut down windows properly before installing onyz os
 
 [install/alongside-windows#share-the-space]
-how much space to give wild os
-split the disk between windows and wild os
+how much space to give onyz os
+split the disk between windows and onyz os
 resize partitions in the installer
 drag the divider
 half each option
-shrink windows to make room for wild os
+shrink windows to make room for onyz os
 smallest recommended or half
 choose partition size for dual boot
-give wild os 200gb
-how big should the wild os partition be
-windows free space used for wild os
+give onyz os 200gb
+how big should the onyz os partition be
+windows free space used for onyz os
 allocate storage during dual boot install
 adjust the slider for disk space between systems
 installer disk bar two systems
@@ -15094,9 +15094,9 @@ divide my ssd in two
 minimum share for the new system
 
 [install/alongside-windows#choosing-which-one-starts]
-pick windows or wild os at boot
+pick windows or onyz os at boot
 choose what to start screen
-computer always starts wild os i want windows
+computer always starts onyz os i want windows
 change default operating system
 countdown at boot
 start windows after dual boot
@@ -15111,18 +15111,18 @@ longer timeout to choose system
 dual boot menu doesnt let me pick in time
 restart into the other system
 skip the which system screen
-where did windows go after installing wild os
+where did windows go after installing onyz os
 open bios from the choose screen
 select operating system on power on
 
 [install/drivers-and-firmware]
-will wild os have drivers for my pc
+will onyz os have drivers for my pc
 do i need driver discs after installing
 drivers on the install stick
 is my hardware supported before installing
-installing wild os on a surface will wifi work
+installing onyz os on a surface will wifi work
 what is firmware
-do drivers come with wild os
+do drivers come with onyz os
 after installing do i hunt for drivers
 linux driver support on new laptop
 drivers for a fresh install
@@ -15140,7 +15140,7 @@ is offline install enough for my wifi
 [install/drivers-and-firmware#firmware-installs-by-itself]
 new install fetched firmware by itself
 first boot says drivers installed
-does wild os get firmware from debian
+does onyz os get firmware from debian
 firmware auto install after setup
 freshly installed pc asks to restart for sound
 automatic firmware on a new system
@@ -15162,7 +15162,7 @@ why is it downloading from debian after install
 [install/drivers-and-firmware#nvidia-graphics]
 get nvidia driver after installing
 is my geforce supported on a new install
-games slow after installing wild os with nvidia
+games slow after installing onyz os with nvidia
 set up nvidias own driver
 which driver does my rtx use by default
 nouveau on fresh install
@@ -15175,22 +15175,22 @@ nvidia card choose set up
 display graphics driver option
 offer to get nvidia driver appeared once
 dismissed the nvidia popup how to find it
-gaming pc just installed wild os gpu driver
+gaming pc just installed onyz os gpu driver
 open driver good enough
 geforce experience equivalent
 nvidia support out of the box
 should i switch nvidia driver
 
 [install/drivers-and-firmware#broadcom-wi-fi]
-installed wild os and now no wifi on broadcom
+installed onyz os and now no wifi on broadcom
 broadcom driver after install
-macbook wifi missing after installing wild os
+macbook wifi missing after installing onyz os
 wi-fi needs a driver notification on new install
 no wireless on my freshly installed laptop
 get broadcom driver with phone internet
 need a cable to get wifi working after setup
 does the installer include broadcom
-setup wild os on a mac with no wireless
+setup onyz os on a mac with no wireless
 broadcom chip needs its own driver
 your wi-fi needs a driver card
 connect by ethernet first then wifi driver
@@ -15199,12 +15199,12 @@ is broadcom supported
 usb internet from iphone to finish wifi setup
 old hp with broadcom install
 bcm4360 install
-why cant wild os ship my wifi driver
+why cant onyz os ship my wifi driver
 first boot no networks broadcom
 download the wireless driver broadcom
 
 [install/drivers-and-firmware#facetime-hd-camera-on-a-mac]
-mac camera not working after installing wild os
+mac camera not working after installing onyz os
 facetime hd driver
 macbook webcam on linux
 your camera needs a driver
@@ -15218,9 +15218,9 @@ why does it download from apple
 mac video calls no camera
 facetimehd
 old mac front camera dead
-does wild os support macbook cameras
+does onyz os support macbook cameras
 install the camera driver for my mac
-zoom cant find camera on macbook running wild os
+zoom cant find camera on macbook running onyz os
 apple webcam setup after install
 2013 to 2017 mac camera
 broadwell macbook camera fix
@@ -15238,14 +15238,14 @@ driver wont load because of secure boot
 machine owner key
 nothing appears when i type the mok code
 perform mok management
-press any key blue screen before wild os
+press any key blue screen before onyz os
 signed driver trust once
 secure boot and third party drivers
 choose reboot after enrolling
 mok password prompt
 shim screen appeared after driver install
 do i turn secure boot off for nvidia
-trusting wild os key in firmware for camera driver
+trusting onyz os key in firmware for camera driver
 blue menu went past too quickly
 
 [install/drivers-and-firmware#see-what-needs-a-driver]
@@ -15256,7 +15256,7 @@ where to see drivers after setup
 check the fresh install for hardware gaps
 list devices needing drivers
 any driver i still need
-verify all hardware after installing wild os
+verify all hardware after installing onyz os
 devices page on a new install
 does something need me after installation
 how to check drivers after first boot
@@ -15268,7 +15268,7 @@ see each device and its driver
 did everything get recognised
 confirm drivers are sorted
 missing driver list
-check my devices once wild os is on
+check my devices once onyz os is on
 is there a driver for my camera
 how do i get a video driver
 back camera does not work only the front one
@@ -15280,7 +15280,7 @@ why does it ask a password before login
 what is the recovery key for
 encryption during installation
 full disk encryption by default
-luks on wild os install
+luks on onyz os install
 is it like bitlocker
 should i encrypt
 password every time the computer starts
@@ -15291,7 +15291,7 @@ what happens to my data if stolen disk encryption install
 encryption and recovery key
 why two unlock things
 encrypted install
-does wild os encrypt my drive
+does onyz os encrypt my drive
 the password before anything loads
 encrypton at setup
 protect the drive when installing
@@ -15409,7 +15409,7 @@ set a password for the disk
 
 [install/first-start]
 first time setup after installing
-set up wild os screen
+set up onyz os screen
 out of box experience
 what happens on first boot
 oobe
@@ -15522,7 +15522,7 @@ copy my files from windows
 bring my documents over during setup
 import browser bookmarks from windows
 transfer photos from the old windows install
-move to wild os keep my stuff
+move to onyz os keep my stuff
 migrate from windows
 windows easy transfer equivalent
 other family members files from windows
@@ -15535,7 +15535,7 @@ pick which folders to bring over
 skipped bringing files can i do it later
 switching from windows moving files
 it found my windows installation and offered to copy
-dual boot get documents into wild os at setup
+dual boot get documents into onyz os at setup
 carry over desktop and downloads
 second windows user account data
 
@@ -15584,24 +15584,24 @@ background windows download after first start
 welcome screen windows step
 
 [install/install-onyz-os]
-how to install wild os
+how to install onyz os
 install the operating system
-put wild os on my computer
-replace windows with wild os
+put onyz os on my computer
+replace windows with onyz os
 installation guide for the os
-how long does installing wild os take
+how long does installing onyz os take
 start the installer from usb
 install on an old laptop
 will installing erase my disk straight away
 installer help
-switch my pc to wild os
+switch my pc to onyz os
 steps to install from the stick
-instaling wild os
-is wild os beta safe to install
+instaling onyz os
+is onyz os beta safe to install
 install from the trial desktop
 set up a new pc with no operating system
 can i look through the installer without changing anything
-move from windows 10 to wild os
+move from windows 10 to onyz os
 fresh install instructions
 flash drive made now how to install the system
 
@@ -15621,7 +15621,7 @@ keyboard suggestion wrong in installer
 colemak layout install
 at and quote swapped in installer
 why does keyboard matter for disk password
-install wild os in french layout
+install onyz os in french layout
 select a layout by country
 check my keys print correctly before installing
 us layout selected by mistake during install
@@ -15631,16 +15631,16 @@ installer first step language
 installer licence agreement
 no warranty tickbox
 gpl licence
-is wild os free
+is onyz os free
 do i need to pay or register to install
 accept terms to continue installing
 read the full licence
-i accept that wild os comes with no warranty
+i accept that onyz os comes with no warranty
 installer wont let me continue past terms
 who is liable if install goes wrong
 eula
 free software meaning
-product key for installing wild os
+product key for installing onyz os
 terms and conditions page in setup
 licence version 3
 can i use it at work for free licence
@@ -15658,11 +15658,11 @@ installer says secure boot and plugged in
 compatibility check before install
 disk space check in setup
 what is the installer looking at
-pc health check before installing wild os
+pc health check before installing onyz os
 warnings on third page of installer
 can i ignore amber if replacing windows
 system check stage of installation
-will my pc run wild os check
+will my pc run onyz os check
 tpm needed to install
 list of things the installer verified
 help button says change something in windows
@@ -15685,7 +15685,7 @@ epic and gog at install time
 brave or another browser at install
 your setup step
 windows 11 pro licence asked by installer
-gaming option when installing wild os
+gaming option when installing onyz os
 memory question in installer
 tell installer what i use the pc for
 should i say yes to windows programs while installing
@@ -15697,7 +15697,7 @@ default browser choice in installer
 choose which disk to install on
 erase disk and install
 installer shows two drives which one
-manual partitioning in wild os installer
+manual partitioning in onyz os installer
 replace windows option
 what will be deleted if i pick this
 install to second ssd
@@ -15710,7 +15710,7 @@ which choice keeps my files during install
 pick destination drive
 custom partitions installer
 format during install
-install wild os on d drive
+install onyz os on d drive
 what is kept and what is erased
 linux already on disk installer choices
 disk selection step
@@ -15768,7 +15768,7 @@ restart now button greyed out after install
 i've written it down button
 take the usb out and restart
 install complete screen
-wild os recovery key.txt
+onyz os recovery key.txt
 do i remove the stick before rebooting
 computer boots installer again after install
 cant press restart at the end of installing
@@ -15777,25 +15777,25 @@ save the key before rebooting
 which stick to save the key on
 install done recovery key shown once
 what happens after the install completes
-installer says wild os is installed
+installer says onyz os is installed
 closed the installer before saving the key
 finish up after installation
 restart after installing os
 done installing now it wants me to save something
 
 [install/language]
-what languages does wild os support
+what languages does onyz os support
 is it available in my language
 spanish version
 change language to polish
 translated into arabic
-does wild os speak chinese
+does onyz os speak chinese
 language list
 hindi support
 my parents dont read english
 is there welsh
 43 languages
-use wild os in italian
+use onyz os in italian
 which translations exist
 non english system
 japanese interface
@@ -15808,7 +15808,7 @@ are settings translated into greek
 [install/language#when-you-install]
 choose language on the usb stick
 installer in my own language
-trial wild os in french
+trial onyz os in french
 language option in boot menu of the stick
 installing in german
 can the installer be in ukrainian
@@ -15819,7 +15819,7 @@ set up the os in spanish from the start
 installer is in the wrong language
 first step language list
 run the try mode in dutch
-language during setup of wild os
+language during setup of onyz os
 keyboard suggested with installer language
 romanian installation
 does the installer language carry over
@@ -15998,7 +15998,7 @@ does it have antivirus
 do i need an antivirus
 is there virus protection built in
 how does it stop viruses
-can wild os get a virus
+can onyz os get a virus
 should i install avast or norton
 does linux need antivirus
 what checks my downloads
@@ -16008,7 +16008,7 @@ does it scan for malware
 will it warn me about dangerous files
 how safe is it from viruses
 built in virus scanner
-mcafee for wild os
+mcafee for onyz os
 virus checker
 how good is the malware check
 what happens if i open a virus
@@ -16039,7 +16039,7 @@ what kinds of files does the virus check cover
 it says this file matches known malware
 a warning popped up when i opened a program
 it won't let me open a file because of malware
-wild os says my download is a virus
+onyz os says my download is a virus
 open a file it thinks is dangerous
 i know the file is safe let me run it
 false alarm on a program
@@ -16407,7 +16407,7 @@ resize a drive
 extend a volume
 more room for my second volume
 why cant i make it smaller
-cant resize the wild os drive
+cant resize the onyz os drive
 unallocated space next to my partition
 grow into free space
 resize exfat
