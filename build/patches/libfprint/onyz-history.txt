@@ -7,3 +7,4 @@ Onyz OS patch history entry 7 for libfprint.
 Onyz OS patch history entry 8 for libfprint.
 Onyz OS patch history entry 9 for libfprint.
 Onyz OS patch history entry 10 for libfprint.
+Onyz OS patch history entry 11 for libfprint.
