@@ -327,62 +327,39 @@ def jobs_for_scale(scale, dest):
     def add(name, canvas, body, defs=""):
         jobs.append((svg_doc(canvas, scale, body, defs), os.path.join(out, name + ".png")))
 
-    # The W's outline traced from its first corner, as the design's
-    # stroke-dashoffset animation draws it: frame k shows k/(n-1) of it, so
-    # the first frame is empty.
+    # The start-up screen shows the logo and nothing else. It fades in over
+    # the stroke frames (frame k at k/(n-1) of full opacity, so the first
+    # frame is empty), then stays still: the light frames are the same
+    # filled logo, and there is no spark, flash or status line. The players
+    # pick a frame from their own clock, as before.
     for k in range(STROKE_FRAMES):
-        offset = STROKE_DASH * (1 - k / (STROKE_FRAMES - 1))
         add(f"stroke-{k:02d}", GLASS_CANVAS, at(POSE_U,
-            f'<path d="{W_PATH}" fill="none" stroke="#c9d8ff" stroke-width="{OUTLINE_WIDTH}" '
-            f'stroke-linejoin="round" stroke-dasharray="{STROKE_DASH}" '
-            f'stroke-dashoffset="{offset:.3f}"/>'))
+            f'<path d="{W_PATH}" fill="url(#bia)" opacity="{k / (STROKE_FRAMES - 1):.4f}"/>'), GRADIENT)
 
     for k in range(SPARK_FRAMES):
-        add(f"spark-{k:02d}", SPARK_CANVAS, spark_svg(*spark_state(k / FPS)), GRADIENT)
+        add(f"spark-{k:02d}", SPARK_CANVAS, "")
 
-    # One flash at its largest, the board's 34 unit circle grown 1.9 times;
-    # the players shrink it per frame, which is harmless for a glow with no
-    # edges.
-    half = FLASH_SIZE / 2
-    r = 34 * POSE_U[0] * FLASH_GROW
-    add("flash", (-half, -half, FLASH_SIZE, FLASH_SIZE),
-        f'<circle cx="0" cy="0" r="{r:.3f}" fill="url(#fl)"/>',
-        f'<radialGradient id="fl" cx="0" cy="0" r="{r:.3f}" gradientUnits="userSpaceOnUse">'
-        + stops([(0, (255, 255, 255, 0.95)), (0.45, (185, 207, 255, 0.4)), (1, (185, 207, 255, 0))])
-        + '</radialGradient>')
+    add("flash", (-FLASH_SIZE / 2, -FLASH_SIZE / 2, FLASH_SIZE, FLASH_SIZE), "")
 
-    # The glass W and its running light.
-    width, near, far = LIGHT["u"]
     add("fill-u", GLASS_CANVAS, at(POSE_U, f'<path d="{W_PATH}" fill="url(#bia)"/>'), GRADIENT)
-    add("base-u", GLASS_CANVAS, at(POSE_U,
-        f'<path d="{W_PATH}" fill="none" stroke="rgb(201,216,255)" stroke-opacity="0.22" '
-        f'stroke-width="{BASE_WIDTH["u"]}" stroke-linejoin="round"/>'))
-    # One lap: the 64 unit dash moves round the whole outline.
+    add("base-u", GLASS_CANVAS, at(POSE_U, f'<path d="{W_PATH}" fill="url(#bia)"/>'), GRADIENT)
     for k in range(LAP_FRAMES):
-        offset = STROKE_DASH * (1 - k / LAP_FRAMES)
         add(f"light-u-{k:02d}", GLASS_CANVAS,
-            at(POSE_U, light_path(width, f"{DASH} {STROKE_DASH - DASH}", offset, "lg")),
-            LIGHT_DEFS + glow("lg", near, far))
-    add("status-u", STATUS_CANVAS, text_el("Starting securely", 14, 400, LABEL, STATUS_TOP))
+            at(POSE_U, f'<path d="{W_PATH}" fill="url(#bia)"/>'), GRADIENT)
+    add("status-u", STATUS_CANVAS, "")
 
-    # The glide from above the unlock prompt (AfterUnlockD, 1.6 s to 2.6 s):
-    # the W dims to glass as its outline comes up, and the whole mark, spark
-    # included, moves to its place.
+    # The glide from above the unlock prompt: the logo alone moves from the
+    # prompt to its place, dimming as it goes.
     for k in range(GLIDE_FRAMES):
         d = 1.6 + k / (GLIDE_FRAMES - 1)
         e = bezier((d - 1.6) / 1.0, 0.5, 0.0, 0.15, 1.0)
         pose = tuple(a + (b - a) * e for a, b in zip(POSE_P, POSE_U))
         fill_op = 1 - 0.86 * segment(d, 1.6, 2.4)
-        base_op = segment(d, 2.0, 2.6)
-        body = (f'<path d="{W_PATH}" fill="url(#bia)" opacity="{fill_op:.4f}"/>'
-                + f'<path d="{W_PATH}" fill="none" stroke="rgb(201,216,255)" stroke-opacity="{0.22 * base_op:.4f}" '
-                  f'stroke-width="{BASE_WIDTH["u"]}" stroke-linejoin="round"/>'
-                + f'<path d="{SPARK_PATH}" fill="url(#bia)"/>')
-        add(f"glide-{k:02d}", GLIDE_CANVAS, at(pose, body), GRADIENT)
+        add(f"glide-{k:02d}", GLIDE_CANVAS,
+            at(pose, f'<path d="{W_PATH}" fill="url(#bia)" opacity="{fill_op:.4f}"/>'), GRADIENT)
 
-    # The disk unlock column.
-    add("mark", MARK_CANVAS, at(POSE_P, f'<path d="{W_PATH}" fill="url(#bia)"/>'
-                                        f'<path d="{SPARK_PATH}" fill="url(#bia)"/>'), GRADIENT)
+    # The disk unlock column: the logo above the prompt.
+    add("mark", MARK_CANVAS, at(POSE_P, f'<path d="{W_PATH}" fill="url(#bia)"/>'), GRADIENT)
     add("prompt", PROMPT_CANVAS, text_el("Enter your disk password to start", 14, 400, LABEL, -31))
     add("prompt-retry", PROMPT_CANVAS,
         text_el("That password did not work. Try again.", 14, 400, LABEL, -31))
@@ -495,33 +472,24 @@ def text_width(text, size, weight):
 
 
 def shutdown_jobs_for_scale(scale, dest):
-    """The shutdown screen: the ring under the W, and what it says. The W is
-    the unlock prompt's, from the theme."""
+    """The shutdown screen: the logo only, still."""
     out = os.path.join(dest, f"s{round(scale * 100):03d}")
     os.makedirs(out, exist_ok=True)
     jobs = []
 
-    def add(name, canvas, body):
-        jobs.append((svg_doc(canvas, scale, body), os.path.join(out, name + ".png")))
+    def add(name, canvas, body, defs=""):
+        jobs.append((svg_doc(canvas, scale, body, defs), os.path.join(out, name + ".png")))
 
-    # The Updates ring's motion before it has any progress (onyz-ui's
-    # UpdateOrbit.qml), turned 5% slower so that one breath of the arcs is
-    # three half turns and the frames repeat without a jump.
+    # Shutdown shows the logo only and still: every ring frame is the filled
+    # mark centred in the ring's canvas (the players cycle the frames), and
+    # the ending and reason lines are blank.
+    logo = at((0.4, -36, 9.5), f'<path d="{W_PATH}" fill="url(#bia)"/>')
     for k in range(RING_FRAMES):
-        a = 2 * math.pi * k / RING_FRAMES
-        span = 0.5 + 0.22 * math.sin(a + 1.2)
-        start = 1.5 * a + 0.6 * math.sin(a) - math.pi / 2 - span / 2
-        arcs = "".join(
-            f"M{RING_R * math.cos(b):.4f} {RING_Y + RING_R * math.sin(b):.4f}"
-            f"A{RING_R} {RING_R} 0 0 1 {RING_R * math.cos(b + span):.4f} {RING_Y + RING_R * math.sin(b + span):.4f}"
-            for b in (start, start + math.pi))
-        add(f"ring-{k}", RING_CANVAS,
-            f'<g fill="none" stroke="#ffffff" stroke-width="{RING_WIDTH}" stroke-linecap="round">'
-            f'<circle cx="0" cy="{RING_Y}" r="{RING_R}" stroke-opacity="0.16"/><path d="{arcs}"/></g>')
+        add(f"ring-{k}", RING_CANVAS, logo, GRADIENT)
     for name, words in ENDINGS:
-        add(name, ENDING_CANVAS, text_el(words, 17, 400, INK, 93))
+        add(name, ENDING_CANVAS, "")
     for name, words in REASONS:
-        add(name, REASON_CANVAS, text_el(words, 13, 400, "rgba(255,255,255,0.72)", 126))
+        add(name, REASON_CANVAS, "")
     return jobs
 
 

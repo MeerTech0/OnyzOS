@@ -1,9 +1,8 @@
 #!/usr/bin/make -f
 
 WALL := debian/onyz-branding/usr/share/wallpapers/OnyzOS
-SRC_WALL := branding/wallpaper/misty-lake.jpg
+SRC_WALL := branding/wallpaper/onyz-default.jpg
 LOGO := branding/logo
-AVATAR_DIR := debian/onyz-branding/usr/share/onyz
 
 %:
 	dh $@
@@ -19,7 +18,7 @@ execute_after_dh_install:
 		/usr/lib/qt6/bin/lrelease -silent "$$ts" -qm debian/onyz-branding/usr/share/onyz/translations/$$(basename "$$ts" .ts).qm; \
 	done
 	install -d $(WALL)/contents/images
-	for size in 7680x4320 5120x2880 3840x2160 2560x1600 2560x1440 1920x1200 1920x1080 1680x1050 1366x768 1280x800; do \
+	for size in 3840x2160 2560x1440 1920x1080 1366x768; do \
 		magick $(SRC_WALL) -resize "$$size^" -gravity center -extent $$size \
 			-quality 90 $(WALL)/contents/images/$$size.jpg; \
 	done
@@ -31,20 +30,9 @@ execute_after_dh_install:
 	python3 tools/wallpapers.py branding debian/onyz-branding/usr/share/wallpapers
 	# A Plasma style per theme glass, for Start, the flyouts and tooltips.
 	python3 tools/theme-variants.py files/desktoptheme files/themes 		debian/onyz-branding/usr/share/plasma/desktoptheme
-	# The default account picture is a square of the same photo centred on
-	# the island, so it stays a proper picture when cropped to a circle.
-	# The offsets are the island's place in misty-lake.jpg (7792x5197).
-	install -d $(AVATAR_DIR)
-	magick $(SRC_WALL) -crop 2600x2600+2320+2000 +repage -resize 512x512 \
-		-strip $(AVATAR_DIR)/avatar-default.png
-	magick $(SRC_WALL) -crop 2600x2600+2320+2000 +repage -resize 256x256 \
-		-strip $(AVATAR_DIR)/avatar-default-256.png
-	# New accounts start with it as their picture: the desktop reads
-	# ~/.face.icon and AccountsService falls back to ~/.face. A copy rather
-	# than a link, so tools that save a new picture over it cannot reach the
-	# shared file.
-	install -Dm644 $(AVATAR_DIR)/avatar-default-256.png debian/onyz-branding/etc/skel/.face.icon
-	ln -sf .face.icon debian/onyz-branding/etc/skel/.face
+	# No default account picture is installed: ~/.face.icon stays
+	# absent, so a new account starts with none and the person picks
+	# their own in Settings > Accounts.
 	# The logo is the W with a spark on its square tile, one drawing at every
 	# size: "onyz" is the app icon. The Start and Task view buttons use the
 	# design system's interface glyphs, each with a light-mode variant; the

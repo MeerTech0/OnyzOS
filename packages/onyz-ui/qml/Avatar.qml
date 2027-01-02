@@ -1,20 +1,19 @@
 import QtQuick
 import QtQuick.Effects
 
-// The account picture, or the Onyz OS default (a square crop of the
-// wallpaper, /usr/share/onyz/avatar-default.png) when the account has
-// none. Either is scaled to cover the square and cropped to the circle, as
-// Settings, Start, the lock screen and the sign-in screen draw it; this is
-// onyz-settings Avatar without its System binding, so pass the account's
-// picture as `source`. If even the default is missing the design's
-// silhouette on the dusk disc shows instead. `ring` adds the lock screen's
-// 4px glass edge.
+// The account picture, scaled to cover the square and cropped to the
+// circle, as Settings, Start, the lock screen and the sign-in screen draw
+// it; this is onyz-settings Avatar without its System binding, so pass the
+// account's picture as `source`. No picture is set by default: until the
+// person chooses one in Settings, instead of a photograph the design's
+// silhouette on the dusk disc shows. `ring` adds the lock screen's 4px
+// glass edge.
 Item {
     id: avatar
 
     property real size: 60
     property url source
-    property url defaultPicture: "file:///usr/share/onyz/avatar-default.png"
+    property url defaultPicture: ""
     property bool ring: false
     // The soft drop shadow under the lock and sign-in screens' avatar
     // (Lock.dc: 0 16px 40px rgba(13,15,19,0.35)).
